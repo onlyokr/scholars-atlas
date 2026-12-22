@@ -267,8 +267,63 @@ const ab=document.createElement("button");ab.textContent="🌍 كل الدول";
 pins.append("text").attr("y",22).attr("text-anchor","middle").text(d=>d.n.split(" (")[0]).style("font","700 9px Tajawal").style("fill","var(--ink)").style("paint-order","stroke").style("stroke","var(--land)").style("stroke-width",3);
 $("#c").oninput=()=>{const a=allMode;century();if(a)showAll()};
 century();
+// مشايخ معاصرون ومصادرهم، وعالِمات
+const push=(i,n,y)=>{yr[n]=y;if(!full.some(a=>a.includes(n)))full[i].push(n)};
+[[8,"أحمد الطيب",-1],[8,"أسامة الأزهري",-1],[8,"يسري جبر",-1],[0,"علي الجفري",-1],[0,"عائشة أم المؤمنين",58],[8,"السيدة نفيسة",208],[0,"كريمة المروزية",463],[7,"فاطمة السمرقندية",581]].forEach(a=>push(...a));
+link(T,[P+">عائشة أم المؤمنين>عروة بن الزبير","عمر بن حفيظ>علي الجفري","عبد القادر السقاف>علي الجفري","محمد علوي المالكي>علي الجفري","أحمد مشهور الحداد>علي الجفري","حامد بن علوي الحداد>علي الجفري","زين بن سميط>علي الجفري","أبو بكر المشهور>علي الجفري","علي جمعة>أسامة الأزهري","عبد الله بن الصديق الغماري>يسري جبر"]);
+Object.assign(H,{"علي الجفري":"عمر بن حفيظ","أسامة الأزهري":"علي جمعة","يسري جبر":"عبد الله بن الصديق الغماري","عبد الله بن الصديق الغماري":"محمد بن الصديق الغماري"});
+["أحمد الطيب","أسامة الأزهري","يسري جبر","علي الجفري"].forEach(n=>M[n]="شافعي");M["أحمد الطيب"]="مالكي";
+S["يسري جبر"]="الصديقية الشاذلية";S["أحمد الطيب"]="الخلوتية";
+const NAS="علي الجفري،عبد الرحمن،علي،محمد،علوي،علي،علوي،علي،أحمد،علوي،عبد الرحمن مولى العرشة،محمد،عبد الله التريسي،علوي الخواص،أبو بكر الجفري،محمد،علي،محمد،أحمد الشهيد،الفقيه المقدم محمد،علي،محمد صاحب مرباط،علي خالع قسم،علوي،محمد،علوي،عبيد الله،أحمد المهاجر،عيسى،محمد النقيب،علي العريضي،جعفر الصادق،محمد الباقر،علي زين العابدين،الحسين،علي بن أبي طالب وفاطمة الزهراء،النبي محمد ﷺ".split("،");
+const INFO={
+"علي الجفري":["داعية وُلد بجدة سنة 1971م، ومؤسس مؤسسة طابة.","معالم السلوك للمرأة المسلمة","https://areq.net/m/علي_الجفري.html"],
+"أحمد الطيب":["شيخ الأزهر، وُلد بالأقصر سنة 1946م. سنده المتصل لم أتأكد منه.","الجانب النقدي في فلسفة أبي البركات البغدادي، مدخل لدراسة المنطق القديم، مفهوم الجهاد في الإسلام","https://www.aljazeera.net/encyclopedia/2014/11/30/%D8%A3%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B7%D9%8A%D8%A8"],
+"أسامة الأزهري":["عالم أزهري ووزير الأوقاف، وُلد سنة 1976م. ربطه بالشيخ علي جمعة يحتاج توثيقاً.","أسانيد المصريين، معجم الشيوخ، إحياء علوم الحديث، جمهرة أعلام الأزهر","https://awkafonline.gov.eg/current-minister"],
+"يسري جبر":["عالم أزهري من القاهرة، منتسب للصديقية الشاذلية. أخذه المباشر عن الغماري يحتاج توثيقاً.","الصلوات اليسرية","https://foulabook.com/index.php/ar/author/كتب-يسري-رشدي-السيد-جبر-الحسني-pdf"],
+"علي جمعة":["مفتي الديار المصرية الأسبق، وُلد سنة 1952م.","الحكم الشرعي عند الأصوليين، المدخل إلى دراسة المذاهب الفقهية","https://www.dar-alifta.org/ar/ourreligion/details/30"],
+"الإمام الشافعي":["وُلد بغزة 150 هـ، وطلب العلم بمكة والمدينة وبغداد، وتوفي بمصر.","الأم، الرسالة"],
+"الإمام البخاري":["وُلد ببخارى 194 هـ، ورحل في طلب الحديث.","الجامع الصحيح، الأدب المفرد"],
+"الإمام الغزالي":["حجة الإسلام، من طوس، ودرّس بنظامية بغداد.","إحياء علوم الدين، المستصفى"],
+"الإمام مالك":["إمام دار الهجرة.","الموطأ"],"النووي":["فقيه ومحدث من نوى.","رياض الصالحين، المجموع، الأربعون النووية"],
+"ابن حجر العسقلاني":["حافظ مصري.","فتح الباري، الإصابة"],"جلال الدين السيوطي":["عالم موسوعي مصري.","الإتقان، الدر المنثور"],
+"الإمام الحداد":["إمام من تريم.","النصائح الدينية، رسالة المعاونة"],"عمر بن حفيظ":["مؤسس دار المصطفى بتريم.","الذخيرة المشرفة، خلاصة المدد النبوي"],
+"كريمة المروزية":["محدّثة جاورت بمكة، وكانت من أشهر رواة صحيح البخاري.",""],"السيدة نفيسة":["من آل البيت، عُرفت بالعلم والعبادة بمصر.",""],"عائشة أم المؤمنين":["من أكثر الصحابة رواية وفقهاً.",""],"فاطمة السمرقندية":["فقيهة حنفية بحلب.",""]};
+const BK={"صحيح البخاري (من ابن حجر)":"ابن حجر العسقلاني،إبراهيم التنوخي،أحمد الحجار،الحسين بن الزبيدي،أبو الوقت السجزي،عبد الرحمن الداودي،عبد الله السرخسي،محمد الفربري،الإمام البخاري","موطأ مالك (رواية الليثي)":"يحيى بن يحيى الليثي،الإمام مالك"};
+const SCH={"الأزهر":"أحمد الطيب،علي جمعة،أسامة الأزهري،يسري جبر،عبد الله بن الصديق الغماري","تريم":"الإمام الحداد،عمر بن حفيظ،محمد بن سالم بن حفيظ","ديوبند وسهارنفور":"محمود حسن الديوبندي،خليل أحمد السهارنفوري،محمد زكريا الكاندهلوي","النظامية":"الإمام الجويني،الإمام الغزالي"};
+const EV=["","الخلافة الراشدة ثم الدولة الأموية","نهاية الأمويين وقيام العباسيين وبناء بغداد","تدوين السنة وظهور الدويلات المستقلة","ثلاث خلافات، ودخول البويهيين بغداد","صعود السلاجقة وبداية الحروب الصليبية","الأيوبيون وحطين وتحرير القدس","الغزو المغولي وعين جالوت وقيام المماليك","نشأة العثمانيين وإسلام المغول","فتح القسطنطينية وسقوط غرناطة","ضم العثمانيين للشام ومصر، وقيام الصفويين","صراع العثمانيين والصفويين","ضعف الدولة المغولية بالهند","الحملة الفرنسية وتوسع الاستعمار","إلغاء الخلافة العثمانية واستقلال الدول","العصر الحاضر"];
+const el=(t,x,f)=>{const e=document.createElement(t);if(x)e.textContent=x;if(f)e.onclick=f;return e};
+const box=el("div"),ev=el("p");$("#chips").before(box);$("#c").after(ev);
+const select=(label,items,fn)=>{const s=el("select");[label,...items].forEach(v=>{const o=el("option",v);o.value=v;s.append(o)});s.onchange=()=>{if(s.value!==label)fn(s.value);s.value=label};box.append(s," ")};
+const list=(t,names)=>{allMode=false;show(t,names.map(n=>[n,D[full.findIndex(a=>a.includes(n))]]))};
+const chain=(t,a)=>{$("#t").textContent=t;const o=el("ol");a.forEach(n=>{const li=el("li");li.append(el("button",n,()=>detail(n)));o.append(li)});$("#list").replaceChildren(o)};
+const every=()=>D.flatMap(d=>d.a);
+select("الطريقة",[...new Set(Object.values(S))],v=>list(v,every().filter(n=>S[n]===v)));
+select("المذهب",["حنفي","مالكي","شافعي","حنبلي"],v=>list(v,every().filter(n=>M[n]===v)));
+select("الكتب وأسانيدها",Object.keys(BK),v=>chain(v,BK[v].split("،")));
+select("المدارس",Object.keys(SCH),v=>list(v,SCH[v].split("،")));
+select("العالِمات",["عرض العالِمات"],()=>list("العالِمات",["عائشة أم المؤمنين","أم المؤمنين أم سلمة","السيدة نفيسة","كريمة المروزية","فاطمة السمرقندية"]));
+const RT={"الإمام الشافعي":[[34.5,31.5],[39.8,21.4],[39.6,24.5],[44.4,33.3],[31.2,30]],"الإمام البخاري":[[64.4,39.8],[39.8,21.4],[44.4,33.3],[31.2,30],[64.4,39.8]],"الإمام الغزالي":[[59.5,36.5],[58.8,36.2],[44.4,33.3],[36.3,33.5],[59.5,36.5]]};
+const jp=svg.append("path").style("fill","none").style("stroke","var(--pin)").style("stroke-width",2.5).style("stroke-dasharray","6 4");let trip=null;
+const od=draw;draw=()=>{od();jp.attr("d",trip?path(trip):null)};
+select("رحلات العلماء",Object.keys(RT),v=>{trip={type:"LineString",coordinates:RT[v]};proj.rotate([-45,-30]);draw()});
+const names=el("datalist");names.id="nm";Object.keys(yr).forEach(n=>{const o=el("option");o.value=n;names.append(o)});
+const a=el("input"),b=el("input");[a,b].forEach((i,k)=>{i.setAttribute("list","nm");i.placeholder=k?"العالم الثاني":"العالم الأول"});
+box.append(names,a,b,el("button","ما العلاقة بينهما؟",()=>{const x=a.value.trim(),z=b.value.trim(),q=[[x]],seen=new Set([x]);while(q.length){const p=q.shift(),c=p[p.length-1];if(c===z)return chain("الصلة بين "+x+" و"+z,p);for(const t of [...(T[c]||[]),...Object.keys(T).filter(k=>T[k].has(c))])if(t!==P&&!seen.has(t)){seen.add(t);q.push([...p,t])}}chain("لا توجد صلة مسجلة",[])}));
+let timer;const play=el("button","▶ تشغيل القرون",()=>{if(timer){clearInterval(timer);timer=0;play.textContent="▶ تشغيل القرون";return}play.textContent="إيقاف";let v=0;timer=setInterval(()=>{v=v%15+1;$("#c").value=v;$("#c").oninput()},2500)});
+const rep=el("a","بلّغ عن خطأ");rep.href="https://github.com/onlyokr/scholars-atlas/issues/new";rep.target="_blank";rep.style.color="var(--pin)";
+$("#c").after(play," ",rep);
+const oc=$("#c").oninput;$("#c").oninput=()=>{oc();ev.textContent=EV[+$("#c").value]};
+const odt=detail;detail=n=>{odt(n);const ul=$("#list"),add=(...x)=>{const li=el("li");li.style.display="block";li.append(...x);ul.append(li)};const f=INFO[n];
+ if(f){add(el("b","ترجمة: "),f[0]);if(f[1])add(el("b","من كتبه: "),f[1]);if(f[2]){const l=el("a","المصدر");l.href=f[2];l.target="_blank";l.style.color="var(--pin)";add(l)}}
+ if(n==="علي الجفري"){const o=el("ol");NAS.forEach(x=>{const li=el("li",x);o.append(li)});add(el("b","نسبه (حسب موسوعة المعرفة):"),o)}};
+document.head.insertAdjacentHTML("beforeend","<style>select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px;margin-bottom:6px}#right input{margin-bottom:6px}</style>");
+century();
 showAll();
+const star='url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2780%27 height=%2780%27 fill=%27none%27 stroke=%27%23d9b35f%27 stroke-opacity=%27.13%27%3E%3Cpath d=%27M20 20h40v40H20zM40 12L68 40 40 68 12 40zM0 40h12M68 40h12M40 0v12M40 68v12%27/%3E%3C/svg%3E")';
+document.head.insertAdjacentHTML("beforeend","<style>html:root:root{color-scheme:dark;--bg:#0b2a24;--ink:#f3ead2;--sea:#0f3d36;--land:#2e5d4b;--line:#8a7440;--pin:#e3bd68;--panel:#123a31}body{background-image:"+star+";min-height:100vh}h1{text-align:center;color:var(--pin);border-bottom:3px double var(--pin);padding-bottom:6px}svg{filter:drop-shadow(0 0 18px #d9b35f55)}#list li{border-radius:18px 4px}</style>");
+document.querySelector("h1").textContent="۞ أطلس العلماء ۞";
 </script>
+
 
 </body>
 </html>
