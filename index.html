@@ -1,461 +1,216 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>أطلس العلماء — النسخة المطوّرة</title>
-<meta name="description" content="موسوعة وكرة أرضية تفاعلية توزّع العلماء على البلاد والقرون مع الأسانيد والطرق والمذاهب والرحلات.">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<title>أطلس العلماء</title>
+<meta name="claude:search" content="كرة أرضية تفاعلية توزّع العلماء على البلاد التي عاشوا فيها. يمكن تدوير الكرة، والضغط على بلد لعرض أسمائه، والبحث بالاسم. خريطة أعلام المسلمين وتراجمهم.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  color-scheme: dark;
-  --bg: #0b2621;
-  --bg-pattern: rgba(217,179,95,0.09);
-  --ink: #f3ead2;
-  --muted: #b5c4bd;
-  --sea: #0f3d36;
-  --land: #2d5d4b;
-  --line: #5b796f;
-  --gold: #e3bd68;
-  --gold-soft: rgba(227,189,104,0.16);
-  --panel: #11352e;
-  --panel-2: #16433a;
-  --danger: #e2806f;
-  --ok: #6bd49c;
-  --radius: 14px;
-  --shadow: 0 12px 30px rgba(0,0,0,0.28);
-}
-:root[data-theme="light"] {
-  color-scheme: light;
-  --bg: #eef3f0;
-  --bg-pattern: rgba(163,112,26,0.06);
-  --ink: #122e29;
-  --muted: #4b665f;
-  --sea: #cfe3df;
-  --land: #f6f1e2;
-  --line: #8ba8a0;
-  --gold: #9a6914;
-  --gold-soft: rgba(154,105,20,0.12);
-  --panel: #ffffff;
-  --panel-2: #f4f7f5;
-  --danger: #b54534;
-  --ok: #1f7a4c;
-  --shadow: 0 8px 24px rgba(18,46,41,0.08);
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23d9b35f' stroke-opacity='.1'%3E%3Cpath d='M20 20h40v40H20zM40 12L68 40 40 68 12 40zM0 40h12M68 40h12M40 0v12M40 68v12'/%3E%3C/svg%3E");
-  color: var(--ink);
-  font-family: Tajawal, system-ui, sans-serif;
-  line-height: 1.6;
-  min-height: 100vh;
-}
-header {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 14px 16px 10px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  border-bottom: 2px double var(--gold);
-}
-h1 {
-  font: 700 2rem Amiri, serif;
-  margin: 0;
-  color: var(--gold);
-}
-.header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-main {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 14px 16px 32px;
-  display: grid;
-  grid-template-columns: minmax(320px, 1.05fr) minmax(320px, 1fr);
-  gap: 18px;
-}
-@media (max-width: 900px) { main { grid-template-columns: 1fr; } }
-
-.card {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 14px;
-  box-shadow: var(--shadow);
-}
-.globe-wrap { position: relative; }
-svg#globe {
-  width: 100%;
-  max-height: 460px;
-  touch-action: none;
-  cursor: grab;
-  display: block;
-  filter: drop-shadow(0 0 18px rgba(227,189,104,0.2));
-}
-svg#globe:active { cursor: grabbing; }
-#tooltip {
-  position: absolute;
-  pointer-events: none;
-  background: var(--panel-2);
-  border: 1px solid var(--gold);
-  color: var(--ink);
-  padding: 5px 10px;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  opacity: 0;
-  transition: opacity 0.15s;
-  z-index: 10;
-  white-space: nowrap;
-}
-.globe-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 8px;
-}
-.btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-
-input, select, button {
-  font: inherit;
-  color: var(--ink);
-  background: var(--panel-2);
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  padding: 7px 11px;
-  transition: background 0.15s, border-color 0.15s, transform 0.1s;
-}
-button { cursor: pointer; }
-button:hover, select:hover { border-color: var(--gold); }
-button[aria-pressed="true"], button.active {
-  background: var(--gold);
-  color: #0b2621;
-  border-color: var(--gold);
-  font-weight: 700;
-}
-input[type="range"] { width: 100%; padding: 0; accent-color: var(--gold); cursor: pointer; }
-.timeline-box {
-  margin-top: 12px;
-  padding: 12px;
-  background: var(--panel-2);
-  border-radius: 12px;
-  border: 1px solid var(--line);
-}
-.timeline-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
-.ev-text { margin: 8px 0 0; font-size: 0.9rem; color: var(--muted); min-height: 1.4em; }
-
-.daily-card {
-  margin-top: 12px;
-  padding: 12px;
-  border-radius: 12px;
-  background: var(--gold-soft);
-  border: 1px solid var(--gold);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.daily-card strong { color: var(--gold); }
-
-.tabs {
-  display: flex;
-  gap: 6px;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 8px;
-  margin-bottom: 12px;
-  flex-wrap: wrap;
-}
-.filters-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 10px;
-}
-@media (max-width: 520px) { .filters-grid { grid-template-columns: 1fr; } }
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  max-height: 112px;
-  overflow: auto;
-  margin: 10px 0;
-  padding-bottom: 4px;
-}
-.chips button { padding: 5px 10px; font-size: 0.86rem; border-radius: 999px; }
-
-.stats-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: 0.9rem;
-  color: var(--muted);
-  margin: 6px 0 10px;
-}
-h2 { font: 700 1.45rem Amiri, serif; margin: 4px 0 8px; color: var(--gold); }
-.list-wrap { max-height: 520px; overflow-y: auto; padding-inline-end: 4px; }
-ul.scholar-list { list-style: none; padding: 0; margin: 0; }
-ul.scholar-list li {
-  background: var(--panel-2);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 10px 12px;
-  margin-bottom: 8px;
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
-}
-ul.scholar-list li:hover { border-color: var(--gold); }
-.meta { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
-.badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
-.badge {
-  font-size: 0.75rem;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--gold-soft);
-  color: var(--gold);
-  border: 1px solid rgba(227,189,104,0.35);
-}
-.badge.ok { color: var(--ok); border-color: rgba(107,212,156,0.4); background: rgba(107,212,156,0.1); }
-.badge.warn { color: var(--danger); border-color: rgba(226,128,111,0.4); background: rgba(226,128,111,0.1); }
-
-/* بطاقة تفاصيل العالم */
-.breadcrumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; font-size: 0.85rem; }
-.detail-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
-.detail-box {
-  background: var(--panel-2);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 12px;
-  margin-bottom: 10px;
-}
-ol.chain {
-  list-style: none;
-  padding: 0;
-  margin: 8px 0;
-  counter-reset: step;
-}
-ol.chain li {
-  counter-increment: step;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 7px;
-  position: relative;
-}
-ol.chain li::before {
-  content: counter(step);
-  flex: 0 0 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--gold);
-  color: #0b2621;
-  font-weight: 700;
-  display: grid;
-  place-items: center;
-  font-size: 0.85rem;
-}
-.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-@media (max-width: 520px) { .compare-grid { grid-template-columns: 1fr; } }
-.hidden { display: none !important; }
-.note { font-size: 0.85rem; color: var(--muted); }
-a.link { color: var(--gold); text-decoration: none; border-bottom: 1px dashed var(--gold); }
-.inline-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+:root{color-scheme:light;--bg:#eef3f1;--ink:#12302e;--sea:#cfe3e0;--land:#f8f3e4;--line:#8aa9a2;--pin:#a3701a;--panel:#fff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1f22;--ink:#e8efe9;--sea:#14363c;--land:#2c5250;--line:#5d8a84;--pin:#e5b454;--panel:#153034}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1f22;--ink:#e8efe9;--sea:#14363c;--land:#2c5250;--line:#5d8a84;--pin:#e5b454;--panel:#153034}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,sans-serif}
+main{max-width:1000px;margin:auto;padding:14px;display:flex;flex-wrap:wrap;gap:16px}
+h1{font:700 2rem Amiri,serif;margin:0;width:100%}
+#left{flex:1 1 320px;min-width:0}#right{flex:1 1 280px;min-width:0}
+svg{width:100%;touch-action:none;cursor:grab;display:block}
+input,button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+input{width:100%}button{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+h2{font:700 1.5rem Amiri,serif;margin:8px 0;color:var(--pin)}
+ul{list-style:none;padding:0;margin:0}li{padding:7px 2px;border-bottom:1px solid var(--line);line-height:1.6}
+li small{opacity:.7;margin-inline-start:8px}p{opacity:.75;font-size:.9rem}
 </style>
 </head>
 <body>
-<header>
-  <h1>۞ أطلس العلماء ۞</h1>
-  <div class="header-actions">
-    <button id="themeBtn" title="تبديل المظهر">☀️ نهاري / ليلي</button>
-    <button id="bookmarksBtn" title="قائمة المحفوظات">🔖 محفوظاتي (<span id="bmCount">0</span>)</button>
-    <button id="printBtn" title="طباعة البطاقة أو القائمة">🖨️ طباعة / PDF</button>
-    <a class="link" href="https://github.com/onlyokr/scholars-atlas/issues/new" target="_blank" rel="noopener">📝 اقترح تصحيحًا</a>
-  </div>
-</header>
-
 <main>
-  <!-- العمود الأيمن/الأول: الكرة الأرضية والخط الزمني -->
-  <section class="card">
-    <div class="globe-wrap">
-      <div id="tooltip"></div>
-      <svg id="globe" viewBox="0 0 400 400" role="img" aria-label="كرة أرضية تفاعلية لتوزيع العلماء"></svg>
-    </div>
-    <div class="globe-controls">
-      <div class="btn-row">
-        <button id="zoomIn" aria-label="تكبير">+</button>
-        <button id="zoomOut" aria-label="تصغير">−</button>
-        <button id="resetGlobe">⟲ إعادة ضبط</button>
-      </div>
-      <select id="tripSelect" aria-label="رحلات العلماء">
-        <option value="">🗺️ عرض رحلة علمية...</option>
-      </select>
-    </div>
-
-    <div class="timeline-box">
-      <div class="timeline-head">
-        <div><b id="centuryLabel">كل القرون الهجرية</b> <span id="centuryCount" class="note"></span></div>
-        <div class="btn-row">
-          <button id="prevCent" title="القرن السابق">‹</button>
-          <button id="playCent">▶ تشغيل</button>
-          <button id="nextCent" title="القرن التالي">›</button>
-        </div>
-      </div>
-      <input id="centuryRange" type="range" min="0" max="15" value="0" aria-label="اختر القرن الهجري">
-      <p id="centuryEvent" class="ev-text">حرّك المؤشر لاستكشاف分布 العلماء والأحداث التاريخية لكل قرن.</p>
-    </div>
-
-    <div class="daily-card" id="dailyCard"></div>
-    <p class="note" style="margin:8px 0 0">اسحب الكرة للتدوير، ومرّر فوق أي نقطة لعرض عدد العلماء. التوزيع الجغرافي تقريبي حسب أبرز بلد عاش فيه العالم.</p>
-  </section>
-
-  <!-- العمود الثاني: التصفية والبحث والتفاصيل -->
-  <section class="card">
-    <nav class="tabs" role="tablist">
-      <button class="active" data-tab="explore">🔎 الاستكشاف</button>
-      <button data-tab="compare">⚖️ مقارنة وعلاقة</button>
-      <button data-tab="tours">🧭 مسارات جاهزة</button>
-      <button data-tab="books">📚 الكتب والأسانيد</button>
-    </nav>
-
-    <!-- تبويب الاستكشاف -->
-    <div id="tab-explore">
-      <div id="listView">
-        <input id="searchInput" placeholder="ابحث بالاسم أو اللقب أو الكتاب أو البلد..." aria-label="بحث عن عالم">
-        <div class="filters-grid" style="margin-top:8px">
-          <select id="filterMadhhab"><option value="">كل المذاهب الفقهية</option><option>حنفي</option><option>مالكي</option><option>شافعي</option><option>حنبلي</option><option>ظاهري</option></select>
-          <select id="filterTariqa"><option value="">كل الطرق الصوفية</option></select>
-          <select id="filterSchool"><option value="">كل المدارس العلمية</option></select>
-          <select id="filterSpecial"><option value="">الكل (تصفية خاصة)</option><option value="women">العالِمات فقط</option><option value="documented">لهم ترجمة ومصدر</option><option value="contemporary">معاصرون</option><option value="bookmarks">محفوظاتي فقط</option></select>
-        </div>
-        <div class="btn-row" style="justify-content:space-between">
-          <span class="note" id="resultsMeta"></span>
-          <button id="clearFilters">✕ مسح الفلاتر</button>
-        </div>
-        <div class="chips" id="countryChips"></div>
-        <h2 id="listTitle">كل الدول</h2>
-        <div class="list-wrap">
-          <ul class="scholar-list" id="scholarList"></ul>
-        </div>
-      </div>
-
-      <!-- عرض تفاصيل العالم -->
-      <div id="detailView" class="hidden">
-        <div class="breadcrumbs" id="breadcrumbs"></div>
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-          <h2 id="detailName" style="margin:0"></h2>
-          <div class="btn-row">
-            <button id="bookmarkToggle">☆ حفظ</button>
-            <button id="shareBtn">🔗 نسخ رابط</button>
-          </div>
-        </div>
-        <div class="badges" id="detailBadges"></div>
-        <div class="detail-tabs">
-          <button class="active" data-dtab="bio">السيرة والتصنيف</button>
-          <button data-dtab="chains">الأسانيد والشيوخ</button>
-          <button data-dtab="works">المؤلفات والرحلة</button>
-        </div>
-        <div id="detailBody"></div>
-      </div>
-    </div>
-
-    <!-- تبويب المقارنة والعلاقة -->
-    <div id="tab-compare" class="hidden">
-      <p class="note" style="margin-top:0">اختر عالمين لمعرفة أقرب صلة علمية بينهما وهل تعاصرا زمنيًا.</p>
-      <datalist id="allNamesList"></datalist>
-      <div class="compare-grid">
-        <input id="cmpA" list="allNamesList" placeholder="العالم الأول">
-        <input id="cmpB" list="allNamesList" placeholder="العالم الثاني">
-      </div>
-      <div class="btn-row" style="margin-top:8px">
-        <button id="cmpBtn" class="active">تحليل العلاقة والمقارنة</button>
-        <button id="cmpSwap">⇄ تبديل</button>
-      </div>
-      <div id="cmpResult" style="margin-top:12px"></div>
-    </div>
-
-    <!-- تبويب المسارات الجاهزة -->
-    <div id="tab-tours" class="hidden">
-      <p class="note" style="margin-top:0">جولات استكشافية سريعة للتعرف على تاريخ العلم والسند:</p>
-      <div id="toursList" class="list-wrap"></div>
-    </div>
-
-    <!-- تبويب الكتب والأسانيد -->
-    <div id="tab-books" class="hidden">
-      <p class="note" style="margin-top:0">اختر كتابًا لاستعراض سلسلة روايته وإسناده:</p>
-      <div id="booksList" class="list-wrap"></div>
-    </div>
-  </section>
+<h1>أطلس العلماء</h1>
+<div id="left">
+<svg viewBox="0 0 400 400" role="img" aria-label="كرة أرضية"></svg>
+<label for="c"><b id="cl">كل القرون</b></label>
+<input id="c" type="range" min="0" max="15" value="0">
+<div><button id="in" aria-label="تكبير">+</button> <button id="out" aria-label="تصغير">−</button></div>
+<p>اسحب الكرة لتدويرها، واضغط على نقطة أو اسم بلد. التوزيع حسب البلد الحديث الذي قضى فيه العالم أكثر حياته العلمية، وهو تقريبي ويحتاج مراجعة.</p>
+</div>
+<div id="right">
+<input id="q" placeholder="ابحث عن عالم" aria-label="ابحث عن عالم">
+<div id="chips"></div>
+<h2 id="t"></h2><ul id="list"></ul>
+</div>
 </main>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/datamaps@0.5.9/dist/datamaps.world.min.js"></script>
 <script>
-(() => {
-  "use strict";
+const D=[
+["السعودية",45,23.5,"النبي محمد ﷺ،علي بن أبي طالب،أم المؤمنين أم سلمة،عبد الله بن عمر،عبد الله بن عباس،عروة بن الزبير،أبو سلمة بن عبد الرحمن بن عوف،سعيد بن المسيب،سليمان بن يسار،نافع المدني،ابن شهاب الزهري،عطاء بن أبي رباح،ابن جريج،مسلم بن خالد،علي زين العابدين،محمد الباقر،جعفر الصادق،علي العريضي،الإمام مالك،الفضيل بن عياض،ابن حجر الهيتمي،أحمد القشاشي،إبراهيم الكوراني،أبو طاهر الكوراني،إمداد الله المهاجر المكي،محمد علوي المالكي"],
+["العراق",44,33,"عبد الله بن مسعود،أنس بن مالك،سيدنا الحسين،علقمة النخعي،إبراهيم النخعي،حماد بن أبي سليمان،الإمام أبو حنيفة،محمد بن الحسن الشيباني،الإمام أحمد،أبو سليمان الجوزجاني،أبو ثور البغدادي،الحسن البصري،عبد الواحد بن زيد،داود الطائي،معروف الكرخي،سري السقطي،الحارث المحاسبي،الإمام الجنيد،أبو بكر الشبلي،ابن سريج،أبو داود،زكريا الساجي،أبو الحسن الأشعري،أبو بكر البغوي،الدارقطني،أبو بكر الباقلاني،أبو طالب المكي،الخطيب البغدادي،الماوردي،عبد القادر الجيلاني،القاضي أبو سعد المخرمي،ابن الجوزي،ابن الأثير،أحمد الرفاعي،محمد النقيب،أمين الدين أبو هبيرة البصري"],
+["إيران",53,33,"الإمام مسلم،ابن ماجه،الحاكم النيسابوري،أبو نعيم الأصبهاني،الطبراني،أبو بكر البيهقي،الإمام الجويني،الإمام الغزالي،أبو عبد الرحمن السلمي،أبو القاسم القشيري،إسحاق بن راهويه،ضياء الدين عمر،فخر الدين الرازي،ممشاد الدينوري،شمس الدين التبريزي"],
+["أوزبكستان",64,41,"الإمام البخاري،الترمذي،أبو منصور الماتريدي،شمس الأئمة السرخسي،حاجي شريف الزنداني"],
+["تركمانستان",59,39,"يوسف الهمداني"],
+["كازاخستان",68,46,"خوجة أحمد يسوي"],
+["أفغانستان",66,34,"أبو بكر الجوزجاني،أبو إسماعيل الهروي،الإمام البغوي،أبو إسحاق الشامي الجشتي،أبو أحمد أبدال الجشتي،أبو محمد الجشتي،أبو يوسف بن سمعان،مودود الجشتي"],
+["سوريا",38,35,"إبراهيم بن أدهم،ابن عساكر،فخر الدين بن عساكر،ابن قدامة المقدسي،ابن الصلاح،سيف الدين الآمدي،محيي الدين بن عربي،النووي،ابن تيمية،ابن القيم،شمس الدين الذهبي،تقي الدين السبكي،تاج الدين السبكي،ابن كثير،ابن رجب،ابن الجزري"],
+["مصر",30,27,"الإمام الشافعي،الربيع بن سليمان المرادي،أبو إسحاق المروزي،النسائي،أبو جعفر الطحاوي،العز بن عبد السلام،أبو الحسن الشاذلي،أبو العباس المرسي،ابن عطاء الله،أحمد البدوي،القرطبي،الحافظ العراقي،ابن حجر العسقلاني،شمس الدين السخاوي،جلال الدين السيوطي،زكريا الأنصاري،شهاب الدين الرملي،شمس الدين الرملي،عبد الوهاب الشعراني،محمد حجازي الواعظ"],
+["تركيا",33,39,"جلال الدين الرومي،حذيفة المرعشي"],
+["المغرب",-6,32,"القاضي عياض،عبد السلام بن مشيش،عبد الرحمن المقعد المغربي،عبد الله الصالح المغربي"],
+["الجزائر",2,30,"أبو مدين شعيب الغوث"],
+["إسبانيا (الأندلس)",-4,39,"ابن حزم الأندلسي،ابن عبد البر،ابن الحاج القرطبي"],
+["اليمن (حضرموت)",48,15.5,"أحمد بن عيسى المهاجر،عبيد الله بن أحمد،علوي بن عبيد الله،محمد بن علوي،علوي بن محمد،علي بن محمد،الفقيه المقدم،عبد الرحمن السقاف وذريته: شهاب الدين بن عبد الرحمن،عمر المحضار،أبو بكر بن سالم،عمر بن عبد الرحمن العطاس،عبد الله القديم باعباد،عبد الله بن عمر باعباد،محمد بن عبد الله باعباد،عبد الله باجمال،عبد الله بافضل الحضرمي،الإمام الحداد،أحمد بن حسن الحداد،عبد الرحمن بلفقيه،حامد بن عمر المنفر،طاهر بن حسين بن طاهر،عبد الله بن حسين بن طاهر،عيدروس بن عمر الحبشي،أحمد بن حسن العطاس،حسين بن علوي الحبشي،عبد الرحمن المشهور الحبشي،عبد القادر السقاف،علي المشهور بن حفيظ،محمد بن سالم بن حفيظ،سالم بن حفيظ،عمر بن حفيظ،حسين المشهور"],
+["عُمان",56,21,"محمد بن علي صاحب مرباط"],
+["الهند",78,23,"عثمان الهاروني،معين الدين الجشتي،قطب الدين بختيار الكاكي،علاء الدين الصابر الكليري،شمس الدين الترك،جلال الدين الباني بتي،أحمد عبد الحق الردولوي،محمد عارف،عبد القدوس الكنكوهي،جلال الدين التهانيسري،نظام الدين البلخي،أبو سعيد الكنكوهي،محب الله الإله آبادي،محمدي الأكبرآبادي،محمد المكي،عضد الدين الأمروهوي،عبد الهادي الأمروهوي،عبد الباري الأمروهوي،عبد الرحيم الشهيد الولايتي،نور محمد الجهنجهانوي،ولي الله الدهلوي،محمد إسحق الدهلوي،عبد الغني المجددي،مفتي إلهي بخش،مملوك علي النانوتي،محمد يعقوب النانوتي،رشيد أحمد الكنكوهي،أحمد علي السهارنفوري،خليل أحمد السهارنفوري،محمود حسن الديوبندي،أشرف علي التهانوي،محمد يحيى الكاندهلوي،محمد الياس،محمد يوسف الكاندهلوي،محمد زكريا الكاندهلوي،محمد إنعام الحسن،الشيخ الزبير"],
+["باكستان",71,30,"فريد الدين مسعود گنج شكر"],
+["داغستان (روسيا)",47,43,""],
+["قبرص",33,35,""],
+["ليبيا",17,31,""]
+].map(([n,x,y,s])=>({n,p:[x,y],a:s.split("،")}));
+D[13].a=D[13].a.map(s=>s.startsWith("عبد الرحمن السقاف وذريته: ")?s.split(": ")[1]:s.replace("عبد الرحمن المشهور الحبشي","عبد الرحمن بن عبد الله الحبشي"));
 
-  // ===================== 1) البيانات الأساسية (من الملف الأصلي + تنظيم) =====================
-  const D = [
-    ["السعودية",45,23.5,"النبي محمد ﷺ،علي بن أبي طالب،أم المؤمنين أم سلمة،عبد الله بن عمر،عبد الله بن عباس،عروة بن الزبير،أبو سلمة بن عبد الرحمن بن عوف،سعيد بن المسيب،سليمان بن يسار،نافع المدني،ابن شهاب الزهري،عطاء بن أبي رباح،ابن جريج،مسلم بن خالد،علي زين العابدين،محمد الباقر،جعفر الصادق،علي العريضي،الإمام مالك،الفضيل بن عياض،ابن حجر الهيتمي،أحمد القشاشي،إبراهيم الكوراني،أبو طاهر الكوراني،إمداد الله المهاجر المكي،محمد علوي المالكي"],
-    ["العراق",44,33,"عبد الله بن مسعود،أنس بن مالك،سيدنا الحسين،علقمة النخعي،إبراهيم النخعي،حماد بن أبي سليمان،الإمام أبو حنيفة،محمد بن الحسن الشيباني،الإمام أحمد،أبو سليمان الجوزجاني،أبو ثور البغدادي،الحسن البصري،عبد الواحد بن زيد،داود الطائي،معروف الكرخي،سري السقطي،الحارث المحاسبي،الإمام الجنيد،أبو بكر الشبلي،ابن سريج،أبو داود،زكريا الساجي،أبو الحسن الأشعري،أبو بكر البغوي،الدارقطني،أبو بكر الباقلاني،أبو طالب المكي،الخطيب البغدادي،الماوردي،عبد القادر الجيلاني،القاضي أبو سعد المخرمي،ابن الجوزي،ابن الأثير،أحمد الرفاعي،محمد النقيب،أمين الدين أبو هبيرة البصري"],
-    ["إيران",53,33,"الإمام مسلم،ابن ماجه،الحاكم النيسابوري،أبو نعيم الأصبهاني،الطبراني،أبو بكر البيهقي،الإمام الجويني،الإمام الغزالي،أبو عبد الرحمن السلمي،أبو القاسم القشيري،إسحاق بن راهويه،ضياء الدين عمر،فخر الدين الرازي،ممشاد الدينوري،شمس الدين التبريزي"],
-    ["أوزبكستان",64,41,"الإمام البخاري،الترمذي،أبو منصور الماتريدي،شمس الأئمة السرخسي،حاجي شريف الزنداني"],
-    ["تركمانستان",59,39,"يوسف الهمداني"],
-    ["كازاخستان",68,46,"خوجة أحمد يسوي"],
-    ["أفغانستان",66,34,"أبو بكر الجوزجاني،أبو إسماعيل الهروي،الإمام البغوي،أبو إسحاق الشامي الجشتي،أبو أحمد أبدال الجشتي،أبو محمد الجشتي،أبو يوسف بن سمعان،مودود الجشتي"],
-    ["سوريا",38,35,"إبراهيم بن أدهم،ابن عساكر،فخر الدين بن عساكر،ابن قدامة المقدسي،ابن الصلاح،سيف الدين الآمدي،محيي الدين بن عربي،النووي،ابن تيمية،ابن القيم،شمس الدين الذهبي،تقي الدين السبكي،تاج الدين السبكي،ابن كثير،ابن رجب،ابن الجزري"],
-    ["مصر",30,27,"الإمام الشافعي،الربيع بن سليمان المرادي،أبو إسحاق المروزي،النسائي،أبو جعفر الطحاوي،العز بن عبد السلام،أبو الحسن الشاذلي،أبو العباس المرسي،ابن عطاء الله،أحمد البدوي،القرطبي،الحافظ العراقي،ابن حجر العسقلاني،شمس الدين السخاوي،جلال الدين السيوطي،زكريا الأنصاري،شهاب الدين الرملي،شمس الدين الرملي،عبد الوهاب الشعراني،محمد حجازي الواعظ"],
-    ["تركيا",33,39,"جلال الدين الرومي،حذيفة المرعشي"],
-    ["المغرب",-6,32,"القاضي عياض،عبد السلام بن مشيش،عبد الرحمن المقعد المغربي،عبد الله الصالح المغربي"],
-    ["الجزائر",2,30,"أبو مدين شعيب الغوث"],
-    ["إسبانيا (الأندلس)",-4,39,"ابن حزم الأندلسي،ابن عبد البر،ابن الحاج القرطبي"],
-    ["اليمن (حضرموت)",48,15.5,"أحمد بن عيسى المهاجر،عبيد الله بن أحمد،علوي بن عبيد الله،محمد بن علوي،علوي بن محمد،علي بن محمد،الفقيه المقدم،عبد الرحمن السقاف وذريته: شهاب الدين بن عبد الرحمن،عمر المحضار،أبو بكر بن سالم،عمر بن عبد الرحمن العطاس،عبد الله القديم باعباد،عبد الله بن عمر باعباد،محمد بن عبد الله باعباد،عبد الله باجمال،عبد الله بافضل الحضرمي،الإمام الحداد،أحمد بن حسن الحداد،عبد الرحمن بلفقيه،حامد بن عمر المنفر،طاهر بن حسين بن طاهر،عبد الله بن حسين بن طاهر،عيدروس بن عمر الحبشي،أحمد بن حسن العطاس،حسين بن علوي الحبشي،عبد الرحمن المشهور الحبشي،عبد القادر السقاف،علي المشهور بن حفيظ،محمد بن سالم بن حفيظ،سالم بن حفيظ،عمر بن حفيظ،حسين المشهور"],
-    ["عُمان",56,21,"محمد بن علي صاحب مرباط"],
-    ["الهند",78,23,"عثمان الهاروني،معين الدين الجشتي،قطب الدين بختيار الكاكي،علاء الدين الصابر الكليري،شمس الدين الترك،جلال الدين الباني بتي،أحمد عبد الحق الردولوي،محمد عارف،عبد القدوس الكنكوهي،جلال الدين التهانيسري،نظام الدين البلخي،أبو سعيد الكنكوهي،محب الله الإله آبادي،محمدي الأكبرآبادي،محمد المكي،عضد الدين الأمروهوي،عبد الهادي الأمروهوي،عبد الباري الأمروهوي،عبد الرحيم الشهيد الولايتي،نور محمد الجهنجهانوي،ولي الله الدهلوي،محمد إسحق الدهلوي،عبد الغني المجددي،مفتي إلهي بخش،مملوك علي النانوتي،محمد يعقوب النانوتي،رشيد أحمد الكنكوهي،أحمد علي السهارنفوري،خليل أحمد السهارنفوري،محمود حسن الديوبندي،أشرف علي التهانوي،محمد يحيى الكاندهلوي،محمد الياس،محمد يوسف الكاندهلوي،محمد زكريا الكاندهلوي،محمد إنعام الحسن،الشيخ الزبير"],
-    ["باكستان",71,30,"فريد الدين مسعود گنج شكر"],
-    ["داغستان (روسيا)",47,43,""],
-    ["قبرص",33,35,""],
-    ["ليبيا",17,31,""]
-  ].map(([n,x,y,s]) => ({ n, p:[x,y], a: s ? s.split("،") : [] }));
-
-  D[13].a = D[13].a.map(s =>
-    s.startsWith("عبد الرحمن السقاف وذريته: ") ? s.split(": ")[1] : s.replace("عبد الرحمن المشهور الحبشي","عبد الرحمن بن عبد الله الحبشي")
-  );
-
-  const Y = [
-    "11,40,57,73,67,94,94,94,107,117,124,114,150,180,95,114,148,210,179,187,974,1071,1101,1145,1317,1425",
-    "32,92,61,62,96,120,150,189,241,211,240,110,177,165,200,253,243,297,334,306,275,307,324,0,385,403,386,463,450,561,513,597,630,578,0,287",
-    "261,273,405,430,360,458,478,505,412,465,238,559,606,299,645",
-    "256,279,333,483,612","535","562",
-    "0,481,516,329,355,411,459,527",
-    "162,571,620,620,643,631,638,676,728,751,748,756,771,774,795,833",
-    "204,270,340,303,321,660,656,686,709,675,671,806,852,902,911,926,957,1004,973,1035",
-    "672,207","544,622,0,0","594","456,463,529",
-    "345,383,400,0,512,590,653,0,833,992,1072,687,0,0,0,918,1132,1204,1162,0,1241,1272,1314,1334,1330,0,1431,0,1392,1378,-1,0",
-    "556",
-    "617,633,633,690,716,765,837,0,944,989,1036,1049,1058,1107,0,1172,1190,1226,1246,1259,1176,1262,1296,1245,1267,1302,1323,1297,1346,1339,1362,1334,1363,1384,1402,1416,1435",
-    "664","0","0","0"
-  ].map(s => s.split(",").map(Number));
-
-  const P = "النبي محمد ﷺ";
-  const T = {}, K = {}, H = {}, S = {}, M = {}, yr = {};
-  const link = (g, list) => list.forEach(c => c.split(">").forEach((n,i,a) => {
-    if (i) (g[n] = g[n] || new Set()).add(a[i-1]);
-  }));
-
-  D.forEach((d, i) => d.a.forEach((n, j) => { if (n) yr[n] = Y[i][j] ?? 0; }));
-
-  // إضافات الدول والسنوات
-  `0|أبو بكر الصديق:13،القاسم بن محمد:107،الحسن بن علي:49
+const $=s=>document.querySelector(s),svg=d3.select("svg");
+let sel=D[1],k=1;
+const proj=d3.geoOrthographic().translate([200,200]).scale(190).rotate([-48,-26]),path=d3.geoPath(proj);
+const sea=svg.append("path").datum({type:"Sphere"}).style("fill","var(--sea)");
+const grid=svg.append("path").datum(d3.geoGraticule10()).style("fill","none").style("stroke","var(--line)").style("opacity",.35);
+let land=[];
+try{const w=Datamap.prototype.worldTopo;land=topojson.feature(w,w.objects.world).features}catch(e){}
+const L=svg.append("g").selectAll("path").data(land).join("path").style("fill","var(--land)").style("stroke","var(--line)").style("stroke-width",.5);
+const pins=svg.append("g").selectAll("g").data(D).join("g").style("cursor","pointer").on("click",(e,d)=>pick(d));
+const dot=pins.append("circle").style("fill","var(--pin)").style("stroke","var(--panel)");
+pins.append("title").text(d=>d.n);
+const lab=pins.append("text").attr("text-anchor","middle").attr("dy",".35em").style("font","700 10px Tajawal").style("fill","var(--bg)").text(d=>d.a.length);
+function draw(){
+ proj.scale(190*k);sea.attr("d",path);grid.attr("d",path);L.attr("d",path);
+ const c=proj.invert([200,200]);
+ pins.attr("display",d=>d3.geoDistance(d.p,c)<1.5?null:"none").attr("transform",d=>"translate("+proj(d.p)+")");
+ dot.attr("r",d=>(d===sel?3:0)+6+Math.sqrt(d.a.length));lab.attr("direction","ltr");
+}
+svg.call(d3.drag().on("drag",e=>{const r=proj.rotate(),f=.3/k;proj.rotate([r[0]+e.dx*f,Math.max(-80,Math.min(80,r[1]-e.dy*f))]);draw()}));
+$("#in").onclick=()=>{k=Math.min(4,k*1.4);draw()};$("#out").onclick=()=>{k=Math.max(.8,k/1.4);draw()};
+function show(title,rows){
+ $("#t").textContent=title;
+ $("#list").replaceChildren(...rows.map(([name,c])=>{const li=document.createElement("li");li.textContent=name;if(c){const s=document.createElement("small");s.textContent=c.n;li.append(s);li.onclick=()=>fly(c)}return li}));
+}
+function fly(d){sel=d;proj.rotate([-d.p[0],-d.p[1]]);draw()}
+function pick(d){
+ $("#q").value="";fly(d);
+ show(d.n+" ("+d.a.length+")",d.a.map(a=>[a]));
+ [...$("#chips").children].forEach((b,i)=>b.setAttribute("aria-pressed",D[i]===d));
+}
+D.forEach(d=>{const b=document.createElement("button");b.textContent=d.n;b.onclick=()=>pick(d);$("#chips").append(b)});
+const norm=s=>s.replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه");
+$("#q").oninput=e=>{
+ const q=norm(e.target.value.trim());if(!q)return pick(sel);
+ const r=D.flatMap(c=>c.a.filter(a=>norm(a).includes(q)).map(a=>[a,c]));
+ show(r.length?"نتائج البحث":"لا يوجد اسم مطابق، جرّب جزءًا من الاسم",r);
+};
+// سنوات الوفاة بالهجري بنفس ترتيب الأسماء، 0 غير محدد، -1 معاصر
+const Y=[
+"11,40,57,73,67,94,94,94,107,117,124,114,150,180,95,114,148,210,179,187,974,1071,1101,1145,1317,1425",
+"32,92,61,62,96,120,150,189,241,211,240,110,177,165,200,253,243,297,334,306,275,307,324,0,385,403,386,463,450,561,513,597,630,578,0,287",
+"261,273,405,430,360,458,478,505,412,465,238,559,606,299,645",
+"256,279,333,483,612","535","562",
+"0,481,516,329,355,411,459,527",
+"162,571,620,620,643,631,638,676,728,751,748,756,771,774,795,833",
+"204,270,340,303,321,660,656,686,709,675,671,806,852,902,911,926,957,1004,973,1035",
+"672,207","544,622,0,0","594","456,463,529",
+"345,383,400,0,512,590,653,0,833,992,1072,687,0,0,0,918,1132,1204,1162,0,1241,1272,1314,1334,1330,0,1431,0,1392,1378,-1,0",
+"556",
+"617,633,633,690,716,765,837,0,944,989,1036,1049,1058,1107,0,1172,1190,1226,1246,1259,1176,1262,1296,1245,1267,1302,1323,1297,1346,1339,1362,1334,1363,1384,1402,1416,1435",
+"664","0","0","0"].map(s=>s.split(",").map(Number));
+// كل سلسلة: الشيخ ثم تلميذه
+const T={};
+["النبي محمد ﷺ>علي بن أبي طالب>سيدنا الحسين>علي زين العابدين>محمد الباقر>جعفر الصادق>علي العريضي>محمد النقيب",
+"أحمد بن عيسى المهاجر>عبيد الله بن أحمد>علوي بن عبيد الله>محمد بن علوي>علوي بن محمد>علي خالع قسم>محمد بن علي صاحب مرباط>علي بن محمد",
+"النبي محمد ﷺ>عبد الله بن عباس>عطاء بن أبي رباح>ابن جريج>مسلم بن خالد>الإمام الشافعي>الإمام أحمد>الإمام البخاري>الإمام مسلم",
+"النبي محمد ﷺ>عبد الله بن عمر>نافع المدني>الإمام مالك>الإمام الشافعي>الربيع بن سليمان المرادي","ابن شهاب الزهري>الإمام مالك",
+"النبي محمد ﷺ>عبد الله بن مسعود>علقمة النخعي>إبراهيم النخعي>حماد بن أبي سليمان>الإمام أبو حنيفة>محمد بن الحسن الشيباني>الإمام الشافعي",
+"محمد بن الحسن الشيباني>أبو سليمان الجوزجاني>أبو بكر الجوزجاني","الإمام البخاري>الترمذي","الإمام أحمد>أبو داود","ابن سريج>أبو إسحاق المروزي","زكريا الساجي>أبو الحسن الأشعري",
+"الدارقطني>الحاكم النيسابوري>أبو بكر البيهقي","الطبراني>أبو نعيم الأصبهاني>الخطيب البغدادي","أبو عبد الرحمن السلمي>أبو القاسم القشيري","الإمام الجويني>الإمام الغزالي",
+"علي بن أبي طالب>الحسن البصري>عبد الواحد بن زيد>الفضيل بن عياض>إبراهيم بن أدهم>حذيفة المرعشي>أمين الدين أبو هبيرة البصري>ممشاد الدينوري>أبو إسحاق الشامي الجشتي>أبو أحمد أبدال الجشتي>أبو محمد الجشتي>أبو يوسف بن سمعان>مودود الجشتي>حاجي شريف الزنداني>عثمان الهاروني>معين الدين الجشتي>قطب الدين بختيار الكاكي>فريد الدين مسعود گنج شكر>علاء الدين الصابر الكليري>شمس الدين الترك>جلال الدين الباني بتي>أحمد عبد الحق الردولوي>محمد عارف>عبد القدوس الكنكوهي>جلال الدين التهانيسري>نظام الدين البلخي>أبو سعيد الكنكوهي>محب الله الإله آبادي>محمدي الأكبرآبادي>محمد المكي>عضد الدين الأمروهوي>عبد الهادي الأمروهوي>عبد الباري الأمروهوي>عبد الرحيم الشهيد الولايتي>نور محمد الجهنجهانوي>إمداد الله المهاجر المكي>رشيد أحمد الكنكوهي",
+"داود الطائي>معروف الكرخي>سري السقطي>الإمام الجنيد>أبو بكر الشبلي","إمداد الله المهاجر المكي>أشرف علي التهانوي",
+"أحمد القشاشي>إبراهيم الكوراني>أبو طاهر الكوراني>ولي الله الدهلوي","محمد إسحق الدهلوي>عبد الغني المجددي>رشيد أحمد الكنكوهي>محمود حسن الديوبندي>محمد الياس>محمد يوسف الكاندهلوي",
+"مملوك علي النانوتي>محمد يعقوب النانوتي","رشيد أحمد الكنكوهي>خليل أحمد السهارنفوري>محمد زكريا الكاندهلوي","رشيد أحمد الكنكوهي>محمد يحيى الكاندهلوي>محمد زكريا الكاندهلوي",
+"عبد السلام بن مشيش>أبو الحسن الشاذلي>أبو العباس المرسي>ابن عطاء الله>تقي الدين السبكي","ابن تيمية>ابن القيم>ابن رجب","ابن تيمية>ابن كثير","شمس الدين الذهبي>تاج الدين السبكي",
+"الحافظ العراقي>ابن حجر العسقلاني>زكريا الأنصاري>ابن حجر الهيتمي","ابن حجر العسقلاني>شمس الدين السخاوي","زكريا الأنصاري>شهاب الدين الرملي>شمس الدين الرملي","زكريا الأنصاري>عبد الوهاب الشعراني","القاضي أبو سعد المخرمي>عبد القادر الجيلاني>ابن قدامة المقدسي"]
+.forEach(c=>c.split(">").forEach((n,i,a)=>{if(i)(T[n]=T[n]||new Set()).add(a[i-1])}));
+const full=D.map(d=>d.a),yr={};
+full.forEach((a,i)=>a.forEach((n,j)=>yr[n]=Y[i][j]));
+const key=n=>yr[n]>0?yr[n]:yr[n]<0?9998:9999;
+show=(title,rows)=>{
+ $("#t").textContent=title;
+ $("#list").replaceChildren(...rows.map(([n,c])=>{
+  const li=document.createElement("li"),b=document.createElement("b"),s=document.createElement("div");
+  b.textContent=n;
+  s.textContent=(yr[n]>0?"توفي "+yr[n]+" هـ":yr[n]<0?"معاصر":"التاريخ غير محدد")+(c?"، "+c.n:"");
+  li.append(b,s);
+  if(T[n]){const t=document.createElement("div");t.textContent="أخذ عن: "+[...T[n]].join("، ");li.append(t)}
+  if(c)li.onclick=()=>fly(c);
+  return li}));
+};
+function century(){
+ const v=+$("#c").value;
+ $("#cl").textContent=v?"القرن "+v+" الهجري":"كل القرون";
+ D.forEach((d,i)=>d.a=full[i].filter(n=>!v||(yr[n]<0?15:Math.ceil(yr[n]/100))===v).sort((a,b)=>key(a)-key(b)));
+ lab.text(d=>d.a.length);pins.style("visibility",d=>d.a.length?null:"hidden");
+ pick(sel.a.length?sel:D.find(d=>d.a.length)||sel);
+}
+$("#c").oninput=century;
+const P="النبي محمد ﷺ";
+const link=(g,list)=>list.forEach(c=>c.split(">").forEach((n,i,a)=>{if(i)(g[n]=g[n]||new Set()).add(a[i-1])}));
+// أسانيد علمية إضافية
+link(T,["محمد النقيب>عيسى الرومي>أحمد بن عيسى المهاجر","علي بن محمد>الفقيه المقدم","الإمام الشافعي>إسماعيل المزني>أبو جعفر الطحاوي","إسماعيل المزني>أبو القاسم الأنماطي>ابن سريج","الإمام الشافعي>أبو ثور البغدادي>الإمام الجنيد","أبو بكر الجوزجاني>أبو منصور الماتريدي","الإمام البغوي>ضياء الدين عمر>فخر الدين الرازي","فخر الدين بن عساكر>العز بن عبد السلام","فخر الدين بن عساكر>ابن الصلاح>إسحاق المغربي>النووي","ابن قدامة المقدسي>شمس الدين بن أبي عمر>ابن تيمية","شمس الدين الرملي>أحمد الشناوي>أحمد القشاشي","ولي الله الدهلوي>عبد العزيز الدهلوي>محمد إسحق الدهلوي","عمر بن عبد الرحمن العطاس>الإمام الحداد>أحمد بن حسن الحداد>حامد بن عمر المنفر>طاهر بن حسين بن طاهر","عبد الله بن حسين بن طاهر>عيدروس بن عمر الحبشي>أحمد بن حسن العطاس","محمد بن سالم بن حفيظ>عمر بن حفيظ"]);
+// سلاسل الخرقة
+const K={},KC=[P+">علي بن أبي طالب>الحسن البصري>حبيب العجمي>داود الطائي>معروف الكرخي>سري السقطي>الإمام الجنيد>أبو بكر الشبلي>عبد الواحد التميمي>أبو الفرج الطرطوسي>أبو الحسن الهكاري>القاضي أبو سعد المخرمي>عبد القادر الجيلاني>أبو مدين شعيب الغوث>عبد الرحمن المقعد المغربي>عبد الله الصالح المغربي>الفقيه المقدم","أبو يعزى>أبو مدين شعيب الغوث","أبو بكر الشبلي>أبو القاسم النصرآباذي>أبو عبد الرحمن السلمي","أبو القاسم القشيري>أبو علي الفارمذي>يوسف الهمداني>خوجة أحمد يسوي","أبو علي الفارمذي>الإمام الغزالي","عبد الرحمن المدني الزيات>عبد السلام بن مشيش>أبو الحسن الشاذلي>أبو العباس المرسي>ابن عطاء الله","شمس الدين التبريزي>جلال الدين الرومي","علي الواسطي>أحمد الرفاعي"];
+link(K,KC);link(T,KC);
+const S={},add=(k,l)=>l.split("،").forEach(n=>S[n]=k);
+add("الجشتية",D[15].a.length?full[15].slice(0,20).join("،")+"،"+full[6].slice(3).join("،")+"،فريد الدين مسعود گنج شكر،حاجي شريف الزنداني،إمداد الله المهاجر المكي،رشيد أحمد الكنكوهي،أشرف علي التهانوي":"");
+add("القادرية","عبد القادر الجيلاني،القاضي أبو سعد المخرمي");
+add("الشاذلية","أبو الحسن الشاذلي،أبو العباس المرسي،ابن عطاء الله");
+add("المولوية","جلال الدين الرومي");add("الرفاعية","أحمد الرفاعي");add("الأحمدية البدوية","أحمد البدوي");add("اليسوية","خوجة أحمد يسوي");
+full[13].forEach(n=>S[n]="العلوية (باعلوي)");
+const M={},md=(k,l)=>l.split("،").forEach(n=>M[n]=k);
+md("شافعي","أبو الحسن الأشعري،الحارث المحاسبي،الإمام الجنيد،ابن عساكر،فخر الدين الرازي،ابن الأثير،ابن الصلاح،النووي،العز بن عبد السلام،الإمام الغزالي،الإمام الجويني،أبو بكر البيهقي،الحاكم النيسابوري،الدارقطني،أبو نعيم الأصبهاني،أبو طالب المكي،أبو عبد الرحمن السلمي،الخطيب البغدادي،أبو القاسم القشيري،الماوردي،ابن حجر العسقلاني،زكريا الأنصاري،شمس الدين الذهبي،تاج الدين السبكي،ابن كثير،احمد البدوي،أحمد البدوي،شمس الدين التبريزي،تقي الدين السبكي،أحمد الرفاعي،شهاب الدين الرملي،شمس الدين الرملي،شمس الدين السخاوي،جلال الدين السيوطي،ابن الجزري،ابن حجر الهيتمي،عبد الوهاب الشعراني،محمد حجازي الواعظ،سيف الدين الآمدي،فخر الدين بن عساكر،ضياء الدين عمر،الإمام البغوي،أحمد القشاشي،إبراهيم الكوراني،أبو طاهر الكوراني");
+full[13].forEach(n=>M[n]="شافعي");full[15].slice(20).forEach(n=>M[n]="حنفي");
+md("حنفي","أبو منصور الماتريدي،شمس الأئمة السرخسي،داود الطائي،جلال الدين الرومي،ولي الله الدهلوي،محمد بن الحسن الشيباني،أبو جعفر الطحاوي");
+md("مالكي","أبو بكر الشبلي،القاضي عياض،القرطبي،أبو الحسن الشاذلي،عبد السلام بن مشيش،أبو العباس المرسي،ابن عطاء الله،ابن عبد البر،أبو بكر الباقلاني،ابن الحاج القرطبي");
+md("حنبلي","عبد القادر الجيلاني،ابن الجوزي،ابن قدامة المقدسي،أبو بكر البغوي،أبو إسماعيل الهروي،ابن رجب");
+const path2=(n,g)=>{const q=[[n]],seen=new Set([n]);while(q.length){const p=q.shift(),x=p[p.length-1];if(x===P)return p;for(const t of g(x)||[])if(!seen.has(t)){seen.add(t);q.push([...p,t])}}};
+const inFile=n=>n in yr;
+function detail(n){
+ const ul=$("#list");ul.replaceChildren();$("#t").textContent=n;
+ const row=(label,names,text)=>{const li=document.createElement("li"),b=document.createElement("b");b.textContent=label+": ";li.append(b);
+  if(names&&names.length)names.forEach(x=>{const a=document.createElement("button");a.textContent=inFile(x)||x===P?x:x+" *";a.onclick=()=>detail(x);li.append(a," ")});else li.append(text||"غير مسجّل عندي");ul.append(li)};
+ const i=full.findIndex(a=>a.includes(n));
+ row("البلد",0,i<0?"":D[i].n);
+ row("الزمن",0,yr[n]>0?"توفي "+yr[n]+" هـ (القرن "+Math.ceil(yr[n]/100)+")":yr[n]<0?"معاصر":"");
+ row("المذهب",0,M[n]);row("الطريقة",0,S[n]);
+ const kg=x=>H[x]?[H[x]]:K[x]||(S[x]==="الجشتية"?T[x]:0);
+ const k=path2(n,kg);if(S[n]||K[n])row("سند الخرقة (منه إلى النبي ﷺ)",k&&k.slice(1));
+ const s=sanad(n);row("السند (منه إلى النبي ﷺ)",s&&s.slice(1));
+ row("شيوخه",[...(T[n]||[])]);
+ row("تلاميذه",Object.keys(T).filter(x=>T[x].has(n)).sort((a,b)=>key(a)-key(b)));
+ const e=document.createElement("li");e.textContent="* اسم مضاف من خارج الملف. البيانات تحتاج مراجعة.";ul.append(e);
+ const back=document.createElement("button");back.textContent="رجوع للقائمة";back.onclick=()=>pick(sel);ul.prepend(back);
+}
+link(K,["أبو مدين شعيب الغوث>عبد السلام بن مشيش>أبو الحسن الشاذلي", "أبو مدين شعيب الغوث>عبد الرحمن المقعد المغربي>عبد الله الصالح المغربي>الفقيه المقدم", "الفقيه المقدم>عبد الله القديم باعباد>عبد الله بن عمر باعباد>محمد بن عبد الله باعباد>عبد الله باجمال>عبد الله بافضل الحضرمي>شهاب الدين بن عبد الرحمن>أبو بكر بن سالم>عمر بن عبد الرحمن العطاس>الإمام الحداد>عبد الرحمن بلفقيه>حامد بن عمر المنفر>أحمد بن حسن الحداد>طاهر بن حسين بن طاهر>عبد الله بن حسين بن طاهر>عيدروس بن عمر الحبشي", "أحمد الرفاعي>أحمد البدوي"]);link(T,["أبو مدين شعيب الغوث>عبد السلام بن مشيش>أبو الحسن الشاذلي", "أبو مدين شعيب الغوث>عبد الرحمن المقعد المغربي>عبد الله الصالح المغربي>الفقيه المقدم", "الفقيه المقدم>عبد الله القديم باعباد>عبد الله بن عمر باعباد>محمد بن عبد الله باعباد>عبد الله باجمال>عبد الله بافضل الحضرمي>شهاب الدين بن عبد الرحمن>أبو بكر بن سالم>عمر بن عبد الرحمن العطاس>الإمام الحداد>عبد الرحمن بلفقيه>حامد بن عمر المنفر>أحمد بن حسن الحداد>طاهر بن حسين بن طاهر>عبد الله بن حسين بن طاهر>عيدروس بن عمر الحبشي", "أحمد الرفاعي>أحمد البدوي"]);link(T,["النبي محمد ﷺ>أنس بن مالك>الإمام أبو حنيفة", "النبي محمد ﷺ>أم المؤمنين أم سلمة", "أنس بن مالك>ابن شهاب الزهري", "جعفر الصادق>الإمام مالك", "سليمان بن يسار>الإمام مالك", "عبد الله بن عمر>سليمان بن يسار", "الربيع بن سليمان المرادي>أبو الحسن الأشعري", "محمد زكريا الكاندهلوي>محمد إنعام الحسن>الشيخ الزبير", "عبد الوهاب الشعراني>محمد حجازي الواعظ"]);
+link(T,["الفقيه المقدم>علوي الغيور>علي بن علوي>محمد مولى الدويلة>عبد الرحمن السقاف>عمر المحضار>علي السكران>عبد الرحمن بن علي>شهاب الدين بن عبد الرحمن>أبو بكر بن سالم>الحسين بن أبي بكر بن سالم>عمر بن عبد الرحمن العطاس", "أحمد بن حسن العطاس>سالم بن حفيظ>محمد بن سالم بن حفيظ>عمر بن حفيظ", "عبد القادر السقاف>عمر بن حفيظ", "رشيد أحمد الكنكوهي>محمد الياس", "خليل أحمد السهارنفوري>محمد الياس", "تقي الدين السبكي>الحافظ العراقي", "أبو القاسم القشيري>أبو عبد الله الفراوي>ابن عساكر>فخر الدين بن عساكر", "أبو داود>أبو بكر بن أبي داود>الدارقطني", "أبو بكر البيهقي>الإمام الجويني", "عبد الله بن عمر>سعيد بن المسيب", "أم المؤمنين أم سلمة>أبو سلمة بن عبد الرحمن بن عوف", "أم المؤمنين أم سلمة>عروة بن الزبير", "أبو مدين شعيب الغوث>محيي الدين بن عربي"]);
+add("الجشتية","محمود حسن الديوبندي،خليل أحمد السهارنفوري،محمد يحيى الكاندهلوي،محمد الياس،محمد يوسف الكاندهلوي،محمد زكريا الكاندهلوي،محمد إنعام الحسن،الشيخ الزبير");
+const H={};["النبي محمد ﷺ>علي بن أبي طالب>سيدنا الحسين>علي زين العابدين>محمد الباقر>جعفر الصادق>علي العريضي>محمد النقيب>عيسى الرومي>أحمد بن عيسى المهاجر>عبيد الله بن أحمد>علوي بن عبيد الله>محمد بن علوي>علوي بن محمد>علي خالع قسم>محمد بن علي صاحب مرباط>علي بن محمد>الفقيه المقدم>علوي الغيور>علي بن علوي>محمد مولى الدويلة>عبد الرحمن السقاف>عمر المحضار>علي السكران>عبد الرحمن بن علي>شهاب الدين بن عبد الرحمن>أبو بكر بن سالم>الحسين بن أبي بكر بن سالم>عمر بن عبد الرحمن العطاس>الإمام الحداد>أحمد بن حسن الحداد>طاهر بن حسين بن طاهر>عبد الله بن حسين بن طاهر>عيدروس بن عمر الحبشي>أحمد بن حسن العطاس>سالم بن حفيظ>محمد بن سالم بن حفيظ>عمر بن حفيظ", "علي بن أبي طالب>الحسن البصري>عبد الواحد بن زيد>الفضيل بن عياض>إبراهيم بن أدهم>حذيفة المرعشي>أمين الدين أبو هبيرة البصري>ممشاد الدينوري>أبو إسحاق الشامي الجشتي>أبو أحمد أبدال الجشتي>أبو محمد الجشتي>أبو يوسف بن سمعان>مودود الجشتي>حاجي شريف الزنداني>عثمان الهاروني>معين الدين الجشتي>قطب الدين بختيار الكاكي>فريد الدين مسعود گنج شكر>علاء الدين الصابر الكليري>شمس الدين الترك>جلال الدين الباني بتي>أحمد عبد الحق الردولوي>محمد عارف>عبد القدوس الكنكوهي>جلال الدين التهانيسري>نظام الدين البلخي>أبو سعيد الكنكوهي>محب الله الإله آبادي>محمدي الأكبرآبادي>محمد المكي>عضد الدين الأمروهوي>عبد الهادي الأمروهوي>عبد الباري الأمروهوي>عبد الرحيم الشهيد الولايتي>نور محمد الجهنجهانوي>إمداد الله المهاجر المكي>رشيد أحمد الكنكوهي>خليل أحمد السهارنفوري>محمد الياس>محمد يوسف الكاندهلوي", "علي بن أبي طالب>الحسن البصري>حبيب العجمي>داود الطائي>معروف الكرخي>سري السقطي>الإمام الجنيد>أبو بكر الشبلي>عبد الواحد التميمي>أبو الفرج الطرطوسي>أبو الحسن الهكاري>القاضي أبو سعد المخرمي>عبد القادر الجيلاني>أبو مدين شعيب الغوث>عبد السلام بن مشيش>أبو الحسن الشاذلي>أبو العباس المرسي>ابن عطاء الله"].forEach(c=>c.split(">").forEach((n,i,a)=>{if(i)H[n]=a[i-1]}));
+link(T,["النبي محمد ﷺ>علي بن أبي طالب>سيدنا الحسين>علي زين العابدين>محمد الباقر>جعفر الصادق>علي العريضي>محمد النقيب>عيسى الرومي>أحمد بن عيسى المهاجر>عبيد الله بن أحمد>علوي بن عبيد الله>محمد بن علوي>علوي بن محمد>علي خالع قسم>محمد بن علي صاحب مرباط>علي بن محمد>الفقيه المقدم>علوي الغيور>علي بن علوي>محمد مولى الدويلة>عبد الرحمن السقاف>عمر المحضار>علي السكران>عبد الرحمن بن علي>شهاب الدين بن عبد الرحمن>أبو بكر بن سالم>الحسين بن أبي بكر بن سالم>عمر بن عبد الرحمن العطاس>الإمام الحداد>أحمد بن حسن الحداد>طاهر بن حسين بن طاهر>عبد الله بن حسين بن طاهر>عيدروس بن عمر الحبشي>أحمد بن حسن العطاس>سالم بن حفيظ>محمد بن سالم بن حفيظ>عمر بن حفيظ", "علي بن أبي طالب>الحسن البصري>عبد الواحد بن زيد>الفضيل بن عياض>إبراهيم بن أدهم>حذيفة المرعشي>أمين الدين أبو هبيرة البصري>ممشاد الدينوري>أبو إسحاق الشامي الجشتي>أبو أحمد أبدال الجشتي>أبو محمد الجشتي>أبو يوسف بن سمعان>مودود الجشتي>حاجي شريف الزنداني>عثمان الهاروني>معين الدين الجشتي>قطب الدين بختيار الكاكي>فريد الدين مسعود گنج شكر>علاء الدين الصابر الكليري>شمس الدين الترك>جلال الدين الباني بتي>أحمد عبد الحق الردولوي>محمد عارف>عبد القدوس الكنكوهي>جلال الدين التهانيسري>نظام الدين البلخي>أبو سعيد الكنكوهي>محب الله الإله آبادي>محمدي الأكبرآبادي>محمد المكي>عضد الدين الأمروهوي>عبد الهادي الأمروهوي>عبد الباري الأمروهوي>عبد الرحيم الشهيد الولايتي>نور محمد الجهنجهانوي>إمداد الله المهاجر المكي>رشيد أحمد الكنكوهي>خليل أحمد السهارنفوري>محمد الياس>محمد يوسف الكاندهلوي", "علي بن أبي طالب>الحسن البصري>حبيب العجمي>داود الطائي>معروف الكرخي>سري السقطي>الإمام الجنيد>أبو بكر الشبلي>عبد الواحد التميمي>أبو الفرج الطرطوسي>أبو الحسن الهكاري>القاضي أبو سعد المخرمي>عبد القادر الجيلاني>أبو مدين شعيب الغوث>عبد السلام بن مشيش>أبو الحسن الشاذلي>أبو العباس المرسي>ابن عطاء الله"]);link(T,["أشرف علي التهانوي>محمد الياس"]);
+const sanad=n=>{const p=[n];while(H[p[p.length-1]])p.push(H[p[p.length-1]]);const r=path2(p[p.length-1],x=>T[x]);return r&&p.concat(r.slice(1))};
+link(T,["ابن حجر العسقلاني>جلال الدين السيوطي","ابن الصلاح>النووي","خوجة أحمد يسوي>ابن عساكر","فخر الدين بن عساكر>سيف الدين الآمدي","العز بن عبد السلام>أبو الحسن الشاذلي","ابن تيمية>شمس الدين الذهبي","تقي الدين السبكي>تاج الدين السبكي","أحمد الرفاعي>أحمد البدوي"]);
+const base=show;
+show=(t,r)=>{base(t,r);[...$("#list").children].forEach((li,i)=>li.onclick=()=>{if(r[i][1])fly(r[i][1]);detail(r[i][0])})};
+// سلاسل الصور، كل واحدة من النبي ﷺ نزولاً
+const SH="علي بن أبي طالب،الحسن بن علي،أبو محمد جابر،سعيد الغزواني،فتح السعود،القطب سعد،أبو محمد سعيد،أحمد المرواني،إبراهيم البصري،زين الدين القزويني،شمس الدين محمد،تاج الدين محمد،أبو الحسن علي نور الدين،فخر الدين محمد،تقي الدين الفقير،عبد الرحمن المدني الزيات،عبد السلام بن مشيش،أبو الحسن الشاذلي،أبو العباس المرسي،ابن عطاء الله،داود الباخلي،محمد وفا،علي وفا،يحيى القادري،أحمد بن عقبة الحضرمي،أحمد زروق،إبراهيم الفحام،علي الدوار الصنهاجي،عبد الرحمن المجذوب،يوسف الفاسي،عبد الرحمن الفاسي،محمد بن عبد الله معن،قاسم الخصاصي،أحمد بن عبد الله معن،العربي بن أحمد معن،علي الجمل العمراني،العربي الدرقاوي";
+const Q=Object.fromEntries(Object.entries({
+"النقشبندية":"أبو بكر الصديق،سلمان الفارسي،القاسم بن محمد،جعفر الصادق،أبو يزيد البسطامي،أبو الحسن الخرقاني،أبو علي الفارمذي،يوسف الهمداني،أبو العباس الخضر،عبد الخالق الغجدواني،عارف الريوكري،محمود الإنجير فغنوي،علي الرامتني،محمد بابا السماسي،أمير كلال،بهاء الدين النقشبند،علاء الدين العطار،يعقوب الشرخي،عبيد الله الأحرار،محمد زاهد،درويش محمد،محمد الأمكنكي،محمد باقي بالله،أحمد السرهندي،محمد معصوم،محمد سيف الدين،نور محمد البدواني،شمس الدين حبيب الله،عبد الله الدهلوي،خالد البغدادي،إسماعيل الشرواني،خاص محمد الشرواني،محمد أفندي اليراغي،جمال الدين الغموقي،أبو أحمد الصغوري،أبو محمد المدني،شرف الدين الداغستاني،عبد الله الفائز الداغستاني،ناظم الحقاني،محمد عادل الرباني",
+"الدرقاوية العلاوية الشاذلية":SH+"،أبو عزة المهاجي،محمد بن قدور الوكيلي،محمد بن الحبيب البوزيدي،أحمد بن مصطفى العلاوي",
+"الصديقية الشاذلية":SH+"،أحمد بن عبد المؤمن،محمد بن الغالي أيوب،عبد الواحد بناني،محمد بن إبراهيم الفاسي،محمد بن الصديق الغماري،عبد الله بن الصديق الغماري،علي جمعة"}).map(([k,v])=>[k,[P,...v.split("،")]]));
+Object.values(Q).forEach(a=>link(T,[a.join(">")]));
+// الدولة | الاسم:سنة الوفاة
+`0|أبو بكر الصديق:13،القاسم بن محمد:107،الحسن بن علي:49
 1|سلمان الفارسي:33،خالد البغدادي:1242
 2|أبو يزيد البسطامي:261،أبو الحسن الخرقاني:425،أبو علي الفارمذي:477
 3|عبد الخالق الغجدواني:575،عارف الريوكري:0،محمود الإنجير فغنوي:0،علي الرامتني:721،محمد بابا السماسي:755،أمير كلال:772،بهاء الدين النقشبند:791،علاء الدين العطار:802،عبيد الله الأحرار:895،محمد زاهد:936،درويش محمد:970،محمد الأمكنكي:1008
@@ -468,596 +223,107 @@ a.link { color: var(--gold); text-decoration: none; border-bottom: 1px dashed va
 8|داود الباخلي:732،محمد وفا:765،علي وفا:807،يحيى القادري:0،أحمد بن عقبة الحضرمي:895،علي جمعة:-1
 19|أحمد زروق:899
 10|عبد الرحمن المدني الزيات:0،علي الدوار الصنهاجي:0،عبد الرحمن المجذوب:976،يوسف الفاسي:1013،عبد الرحمن الفاسي:1036،محمد بن عبد الله معن:1062،قاسم الخصاصي:1083،أحمد بن عبد الله معن:1120،علي الجمل العمراني:1194،العربي الدرقاوي:1239،محمد بن قدور الوكيلي:0،أحمد بن عبد المؤمن:1262،عبد الواحد بناني:0،محمد بن إبراهيم الفاسي:0،محمد بن الصديق الغماري:1354،عبد الله بن الصديق الغماري:1413
-11|أبو عزة المهاجي:0،محمد بن الحبيب البوزيدي:1327،أحمد بن مصطفى العلاوي:1353`
-  .split("\n").forEach(l => {
-    const [i, v] = l.split("|");
-    v.split("،").forEach(e => {
-      const [n, y] = e.split(":");
-      yr[n] = +y;
-      if (!D.some(d => d.a.includes(n))) D[+i].a.push(n);
-    });
-  });
-
-  // المعاصرون والعالِمات
-  [[8,"أحمد الطيب",-1],[8,"أسامة الأزهري",-1],[8,"يسري جبر",-1],[0,"علي الجفري",-1],[0,"عائشة أم المؤمنين",58],[8,"السيدة نفيسة",208],[0,"كريمة المروزية",463],[7,"فاطمة السمرقندية",581]]
-    .forEach(([i,n,y]) => { yr[n] = y; if (!D.some(d => d.a.includes(n))) D[i].a.push(n); });
-
-  D.forEach(d => d.a = d.a.filter(Boolean));
-  const full = D.map(d => [...d.a]);
-
-  // السلاسل والأسانيد
-  const TC = [
-    "النبي محمد ﷺ>علي بن أبي طالب>سيدنا الحسين>علي زين العابدين>محمد الباقر>جعفر الصادق>علي العريضي>محمد النقيب",
-    "أحمد بن عيسى المهاجر>عبيد الله بن أحمد>علوي بن عبيد الله>محمد بن علوي>علوي بن محمد>علي خالع قسم>محمد بن علي صاحب مرباط>علي بن محمد",
-    "النبي محمد ﷺ>عبد الله بن عباس>عطاء بن أبي رباح>ابن جريج>مسلم بن خالد>الإمام الشافعي>الإمام أحمد>الإمام البخاري>الإمام مسلم",
-    "النبي محمد ﷺ>عبد الله بن عمر>نافع المدني>الإمام مالك>الإمام الشافعي>الربيع بن سليمان المرادي",
-    "ابن شهاب الزهري>الإمام مالك",
-    "النبي محمد ﷺ>عبد الله بن مسعود>علقمة النخعي>إبراهيم النخعي>حماد بن أبي سليمان>الإمام أبو حنيفة>محمد بن الحسن الشيباني>الإمام الشافعي",
-    "محمد بن الحسن الشيباني>أبو سليمان الجوزجاني>أبو بكر الجوزجاني",
-    "الإمام البخاري>الترمذي","الإمام أحمد>أبو داود","ابن سريج>أبو إسحاق المروزي","زكريا الساجي>أبو الحسن الأشعري",
-    "الدارقطني>الحاكم النيسابوري>أبو بكر البيهقي","الطبراني>أبو نعيم الأصبهاني>الخطيب البغدادي",
-    "أبو عبد الرحمن السلمي>أبو القاسم القشيري","الإمام الجويني>الإمام الغزالي",
-    "علي بن أبي طالب>الحسن البصري>عبد الواحد بن زيد>الفضيل بن عياض>إبراهيم بن أدهم>حذيفة المرعشي>أمين الدين أبو هبيرة البصري>ممشاد الدينوري>أبو إسحاق الشامي الجشتي>أبو أحمد أبدال الجشتي>أبو محمد الجشتي>أبو يوسف بن سمعان>مودود الجشتي>حاجي شريف الزنداني>عثمان الهاروني>معين الدين الجشتي>قطب الدين بختيار الكاكي>فريد الدين مسعود گنج شكر>علاء الدين الصابر الكليري>شمس الدين الترك>جلال الدين الباني بتي>أحمد عبد الحق الردولوي>محمد عارف>عبد القدوس الكنكوهي>جلال الدين التهانيسري>نظام الدين البلخي>أبو سعيد الكنكوهي>محب الله الإله آبادي>محمدي الأكبرآبادي>محمد المكي>عضد الدين الأمروهوي>عبد الهادي الأمروهوي>عبد الباري الأمروهوي>عبد الرحيم الشهيد الولايتي>نور محمد الجهنجهانوي>إمداد الله المهاجر المكي>رشيد أحمد الكنكوهي",
-    "داود الطائي>معروف الكرخي>سري السقطي>الإمام الجنيد>أبو بكر الشبلي","إمداد الله المهاجر المكي>أشرف علي التهانوي",
-    "أحمد القشاشي>إبراهيم الكوراني>أبو طاهر الكوراني>ولي الله الدهلوي",
-    "محمد إسحق الدهلوي>عبد الغني المجددي>رشيد أحمد الكنكوهي>محمود حسن الديوبندي>محمد الياس>محمد يوسف الكاندهلوي",
-    "مملوك علي النانوتي>محمد يعقوب النانوتي","رشيد أحمد الكنكوهي>خليل أحمد السهارنفوري>محمد زكريا الكاندهلوي",
-    "رشيد أحمد الكنكوهي>محمد يحيى الكاندهلوي>محمد زكريا الكاندهلوي",
-    "عبد السلام بن مشيش>أبو الحسن الشاذلي>أبو العباس المرسي>ابن عطاء الله>تقي الدين السبكي",
-    "ابن تيمية>ابن القيم>ابن رجب","ابن تيمية>ابن كثير","شمس الدين الذهبي>تاج الدين السبكي",
-    "الحافظ العراقي>ابن حجر العسقلاني>زكريا الأنصاري>ابن حجر الهيتمي","ابن حجر العسقلاني>شمس الدين السخاوي",
-    "زكريا الأنصاري>شهاب الدين الرملي>شمس الدين الرملي","زكريا الأنصاري>عبد الوهاب الشعراني",
-    "القاضي أبو سعد المخرمي>عبد القادر الجيلاني>ابن قدامة المقدسي",
-    "محمد النقيب>عيسى الرومي>أحمد بن عيسى المهاجر","علي بن محمد>الفقيه المقدم",
-    "الإمام الشافعي>إسماعيل المزني>أبو جعفر الطحاوي","إسماعيل المزني>أبو القاسم الأنماطي>ابن سريج",
-    "الإمام الشافعي>أبو ثور البغدادي>الإمام الجنيد","أبو بكر الجوزجاني>أبو منصور الماتريدي",
-    "الإمام البغوي>ضياء الدين عمر>فخر الدين الرازي","فخر الدين بن عساكر>العز بن عبد السلام",
-    "فخر الدين بن عساكر>ابن الصلاح>إسحاق المغربي>النووي","ابن قدامة المقدسي>شمس الدين بن أبي عمر>ابن تيمية",
-    "شمس الدين الرملي>أحمد الشناوي>أحمد القشاشي","ولي الله الدهلوي>عبد العزيز الدهلوي>محمد إسحق الدهلوي",
-    "عمر بن عبد الرحمن العطاس>الإمام الحداد>أحمد بن حسن الحداد>حامد بن عمر المنفر>طاهر بن حسين بن طاهر",
-    "عبد الله بن حسين بن طاهر>عيدروس بن عمر الحبشي>أحمد بن حسن العطاس","محمد بن سالم بن حفيظ>عمر بن حفيظ",
-    P+">أنس بن مالك>الإمام أبو حنيفة",P+">أم المؤمنين أم سلمة",P+">عائشة أم المؤمنين>عروة بن الزبير",
-    "أنس بن مالك>ابن شهاب الزهري","جعفر الصادق>الإمام مالك","سليمان بن يسار>الإمام مالك","عبد الله بن عمر>سليمان بن يسار",
-    "الربيع بن سليمان المرادي>أبو الحسن الأشعري","محمد زكريا الكاندهلوي>محمد إنعام الحسن>الشيخ الزبير",
-    "عبد الوهاب الشعراني>محمد حجازي الواعظ","ابن حجر العسقلاني>جلال الدين السيوطي","ابن الصلاح>النووي",
-    "خوجة أحمد يسوي>ابن عساكر","فخر الدين بن عساكر>سيف الدين الآمدي","العز بن عبد السلام>أبو الحسن الشاذلي",
-    "ابن تيمية>شمس الدين الذهبي","تقي الدين السبكي>تاج الدين السبكي","أحمد الرفاعي>أحمد البدوي",
-    "عمر بن حفيظ>علي الجفري","عبد القادر السقاف>علي الجفري","محمد علوي المالكي>علي الجفري",
-    "علي جمعة>أسامة الأزهري","عبد الله بن الصديق الغماري>يسري جبر","أشرف علي التهانوي>محمد الياس"
-  ];
-  const KC = [
-    P+">علي بن أبي طالب>الحسن البصري>حبيب العجمي>داود الطائي>معروف الكرخي>سري السقطي>الإمام الجنيد>أبو بكر الشبلي>عبد الواحد التميمي>أبو الفرج الطرطوسي>أبو الحسن الهكاري>القاضي أبو سعد المخرمي>عبد القادر الجيلاني>أبو مدين شعيب الغوث>عبد الرحمن المقعد المغربي>عبد الله الصالح المغربي>الفقيه المقدم",
-    "أبو يعزى>أبو مدين شعيب الغوث","أبو بكر الشبلي>أبو القاسم النصرآباذي>أبو عبد الرحمن السلمي",
-    "أبو القاسم القشيري>أبو علي الفارمذي>يوسف الهمداني>خوجة أحمد يسوي","أبو علي الفارمذي>الإمام الغزالي",
-    "عبد الرحمن المدني الزيات>عبد السلام بن مشيش>أبو الحسن الشاذلي>أبو العباس المرسي>ابن عطاء الله",
-    "شمس الدين التبريزي>جلال الدين الرومي","علي الواسطي>أحمد الرفاعي","أحمد الرفاعي>أحمد البدوي"
-  ];
-  link(T, TC); link(K, KC); link(T, KC);
-
-  const SH = "علي بن أبي طالب،الحسن بن علي،أبو محمد جابر،سعيد الغزواني،فتح السعود،القطب سعد،أبو محمد سعيد،أحمد المرواني،إبراهيم البصري،زين الدين القزويني،شمس الدين محمد،تاج الدين محمد،أبو الحسن علي نور الدين،فخر الدين محمد،تقي الدين الفقير،عبد الرحمن المدني الزيات،عبد السلام بن مشيش،أبو الحسن الشاذلي،أبو العباس المرسي،ابن عطاء الله،داود الباخلي،محمد وفا،علي وفا،يحيى القادري،أحمد بن عقبة الحضرمي،أحمد زروق،إبراهيم الفحام،علي الدوار الصنهاجي،عبد الرحمن المجذوب،يوسف الفاسي،عبد الرحمن الفاسي،محمد بن عبد الله معن،قاسم الخصاصي،أحمد بن عبد الله معن،العربي بن أحمد معن،علي الجمل العمراني،العربي الدرقاوي";
-  const Q = Object.fromEntries(Object.entries({
-    "النقشبندية":"أبو بكر الصديق،سلمان الفارسي،القاسم بن محمد،جعفر الصادق،أبو يزيد البسطامي،أبو الحسن الخرقاني،أبو علي الفارمذي،يوسف الهمداني،أبو العباس الخضر،عبد الخالق الغجدواني،عارف الريوكري،محمود الإنجير فغنوي،علي الرامتني،محمد بابا السماسي،أمير كلال،بهاء الدين النقشبند،علاء الدين العطار،يعقوب الشرخي،عبيد الله الأحرار،محمد زاهد،درويش محمد،محمد الأمكنكي،محمد باقي بالله،أحمد السرهندي،محمد معصوم،محمد سيف الدين،نور محمد البدواني،شمس الدين حبيب الله،عبد الله الدهلوي،خالد البغدادي،إسماعيل الشرواني،خاص محمد الشرواني،محمد أفندي اليراغي،جمال الدين الغموقي،أبو أحمد الصغوري،أبو محمد المدني،شرف الدين الداغستاني،عبد الله الفائز الداغستاني،ناظم الحقاني،محمد عادل الرباني",
-    "الدرقاوية العلاوية الشاذلية":SH+"،أبو عزة المهاجي،محمد بن قدور الوكيلي،محمد بن الحبيب البوزيدي،أحمد بن مصطفى العلاوي",
-    "الصديقية الشاذلية":SH+"،أحمد بن عبد المؤمن،محمد بن الغالي أيوب،عبد الواحد بناني،محمد بن إبراهيم الفاسي،محمد بن الصديق الغماري،عبد الله بن الصديق الغماري،علي جمعة"
-  }).map(([k,v]) => [k, [P, ...v.split("،")]]));
-  Object.values(Q).forEach(a => link(T, [a.join(">")]));
-
-  Object.assign(H, {
-    "علي الجفري":"عمر بن حفيظ","أسامة الأزهري":"علي جمعة",
-    "يسري جبر":"عبد الله بن الصديق الغماري","عبد الله بن الصديق الغماري":"محمد بن الصديق الغماري"
-  });
-
-  // الطرق الصوفية والمذاهب
-  const addS = (k, l) => l.split("،").filter(Boolean).forEach(n => S[n] = k);
-  addS("الجشتية", full[15].slice(0,20).join("،") + "،" + full[6].slice(3).join("،") + "،فريد الدين مسعود گنج شكر،حاجي شريف الزنداني،إمداد الله المهاجر المكي،رشيد أحمد الكنكوهي،أشرف علي التهانوي،محمود حسن الديوبندي،خليل أحمد السهارنفوري،محمد يحيى الكاندهلوي،محمد الياس،محمد يوسف الكاندهلوي،محمد زكريا الكاندهلوي،محمد إنعام الحسن،الشيخ الزبير");
-  addS("القادرية","عبد القادر الجيلاني،القاضي أبو سعد المخرمي");
-  addS("الشاذلية","أبو الحسن الشاذلي،أبو العباس المرسي،ابن عطاء الله");
-  addS("المولوية","جلال الدين الرومي");
-  addS("الرفاعية","أحمد الرفاعي");
-  addS("الأحمدية البدوية","أحمد البدوي");
-  addS("اليسوية","خوجة أحمد يسوي");
-  addS("الصديقية الشاذلية","يسري جبر،علي جمعة،عبد الله بن الصديق الغماري");
-  addS("الخلوتية","أحمد الطيب");
-  full[13].forEach(n => S[n] = "العلوية (باعلوي)");
-
-  const addM = (k, l) => l.split("،").filter(Boolean).forEach(n => M[n] = k);
-  addM("شافعي","أبو الحسن الأشعري،الحارث المحاسبي،الإمام الجنيد،ابن عساكر،فخر الدين الرازي،ابن الأثير،ابن الصلاح،النووي،العز بن عبد السلام،الإمام الغزالي،الإمام الجويني،أبو بكر البيهقي،الحاكم النيسابوري،الدارقطني،أبو نعيم الأصبهاني،أبو طالب المكي،أبو عبد الرحمن السلمي،الخطيب البغدادي،أبو القاسم القشيري،الماوردي،ابن حجر العسقلاني،زكريا الأنصاري،شمس الدين الذهبي،تاج الدين السبكي،ابن كثير،أحمد البدوي،شمس الدين التبريزي،تقي الدين السبكي،أحمد الرفاعي،شهاب الدين الرملي،شمس الدين الرملي،شمس الدين السخاوي،جلال الدين السيوطي،ابن الجزري،ابن حجر الهيتمي،عبد الوهاب الشعراني،محمد حجازي الواعظ،سيف الدين الآمدي،فخر الدين بن عساكر،ضياء الدين عمر،الإمام البغوي،أحمد القشاشي،إبراهيم الكوراني،أبو طاهر الكوراني،أسامة الأزهري،يسري جبر،علي الجفري،علي جمعة");
-  full[13].forEach(n => M[n] = "شافعي");
-  full[15].slice(20).forEach(n => M[n] = "حنفي");
-  addM("حنفي","أبو منصور الماتريدي،شمس الأئمة السرخسي،داود الطائي،جلال الدين الرومي،ولي الله الدهلوي،محمد بن الحسن الشيباني،أبو جعفر الطحاوي،الإمام أبو حنيفة");
-  addM("مالكي","الإمام مالك،أبو بكر الشبلي،القاضي عياض،القرطبي،أبو الحسن الشاذلي،عبد السلام بن مشيش،أبو العباس المرسي،ابن عطاء الله،ابن عبد البر،أبو بكر الباقلاني،ابن الحاج القرطبي،أحمد الطيب");
-  addM("حنبلي","الإمام أحمد،عبد القادر الجيلاني،ابن الجوزي،ابن قدامة المقدسي،أبو بكر البغوي،أبو إسماعيل الهروي،ابن رجب،ابن تيمية،ابن القيم");
-  Q["النقشبندية"].slice(10,31).concat(Q["النقشبندية"].slice(-2)).forEach(n => M[n] = "حنفي");
-  Q["النقشبندية"].slice(31,40).forEach(n => M[n] = "شافعي");
-  full[15].forEach(n => M[n] = M[n] || "حنفي");
-  [...full[10], ...full[11], "محمد وفا", "علي وفا", "داود الباخلي"].forEach(n => M[n] = M[n] || "مالكي");
-  M["عبد الله بن الصديق الغماري"] = "مالكي ثم شافعي";
-  M["ابن حزم الأندلسي"] = "ظاهري";
-
-  const INFO = {
-    "علي الجفري":["داعية وُلد بجدة سنة 1971م، ومؤسس مؤسسة طابة.","معالم السلوك للمرأة المسلمة","https://areq.net/m/علي_الجفري.html","موثّق"],
-    "أحمد الطيب":["شيخ الأزهر، وُلد بالأقصر سنة 1946م.","الجانب النقدي في فلسفة أبي البركات البغدادي، مدخل لدراسة المنطق القديم","https://www.aljazeera.net/encyclopedia/2014/11/30/%D8%A3%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B7%D9%8A%D8%A8","يحتاج مراجعة السند"],
-    "أسامة الأزهري":["عالم أزهري ووزير الأوقاف، وُلد سنة 1976م.","أسانيد المصريين، معجم الشيوخ، إحياء علوم الحديث","https://awkafonline.gov.eg/current-minister","يحتاج توثيق الربط"],
-    "يسري جبر":["عالم أزهري من القاهرة، منتسب للصديقية الشاذلية.","الصلوات اليسرية","https://foulabook.com/index.php/ar/author/كتب-يسري-رشدي-السيد-جبر-الحسني-pdf","يحتاج توثيق الربط"],
-    "علي جمعة":["مفتي الديار المصرية الأسبق، وُلد سنة 1952م.","الحكم الشرعي عند الأصوليين، المدخل إلى دراسة المذاهب الفقهية","https://www.dar-alifta.org/ar/ourreligion/details/30","موثّق"],
-    "الإمام الشافعي":["وُلد بغزة 150 هـ، وطلب العلم بمكة والمدينة وبغداد، وتوفي بمصر.","الأم، الرسالة","","موثّق"],
-    "الإمام البخاري":["وُلد ببخارى 194 هـ، ورحل في طلب الحديث إلى الحجاز والعراق والشام ومصر.","الجامع الصحيح، الأدب المفرد","","موثّق"],
-    "الإمام الغزالي":["حجة الإسلام، من طوس، ودرّس بنظامية بغداد.","إحياء علوم الدين، المستصفى","","موثّق"],
-    "الإمام مالك":["إمام دار الهجرة، مؤسس المذهب المالكي.","الموطأ","","موثّق"],
-    "النووي":["فقيه ومحدث من نوى، من أعلام الشافعية.","رياض الصالحين، المجموع، الأربعون النووية","","موثّق"],
-    "ابن حجر العسقلاني":["حافظ مصري، لُقّب بأمير المؤمنين في الحديث.","فتح الباري، الإصابة","","موثّق"],
-    "جلال الدين السيوطي":["عالم موسوعي مصري، غزير التأليف.","الإتقان، الدر المنثور","","موثّق"],
-    "الإمام الحداد":["إمام من تريم، مجدّد الطريقة العلوية.","النصائح الدينية، رسالة المعاونة","","موثّق"],
-    "عمر بن حفيظ":["مؤسس دار المصطفى بتريم.","الذخيرة المشرفة، خلاصة المدد النبوي","","موثّق"],
-    "كريمة المروزية":["محدّثة جاورت بمكة، وكانت من أشهر رواة صحيح البخاري.","","","موثّق"],
-    "السيدة نفيسة":["من آل البيت، عُرفت بالعلم والعبادة بمصر.","","","موثّق"],
-    "عائشة أم المؤمنين":["من أكثر الصحابة رواية وفقهاً.","","","موثّق"],
-    "فاطمة السمرقندية":["فقيهة حنفية بحلب.","","","موثّق"]
-  };
-
-  const BK = {
-    "صحيح البخاري (من ابن حجر)":"ابن حجر العسقلاني،إبراهيم التنوخي،أحمد الحجار،الحسين بن الزبيدي،أبو الوقت السجزي،عبد الرحمن الداودي،عبد الله السرخسي،محمد الفربري،الإمام البخاري",
-    "موطأ مالك (رواية الليثي)":"يحيى بن يحيى الليثي،الإمام مالك"
-  };
-  const SCH = {
-    "الأزهر":"أحمد الطيب،علي جمعة،أسامة الأزهري،يسري جبر،عبد الله بن الصديق الغماري",
-    "تريم":"الإمام الحداد،عمر بن حفيظ،محمد بن سالم بن حفيظ",
-    "ديوبند وسهارنفور":"محمود حسن الديوبندي،خليل أحمد السهارنفوري،محمد زكريا الكاندهلوي",
-    "النظامية":"الإمام الجويني،الإمام الغزالي"
-  };
-  const WOMEN = ["عائشة أم المؤمنين","أم المؤمنين أم سلمة","السيدة نفيسة","كريمة المروزية","فاطمة السمرقندية"];
-  const EV = ["","الخلافة الراشدة ثم الدولة الأموية","نهاية الأمويين وقيام العباسيين وبناء بغداد","تدوين السنة وظهور الدويلات المستقلة","ثلاث خلافات، ودخول البويهيين بغداد","صعود السلاجقة وبداية الحروب الصليبية","الأيوبيون وحطين وتحرير القدس","الغزو المغولي وعين جالوت وقيام المماليك","نشأة العثمانيين وإسلام المغول","فتح القسطنطينية وسقوط غرناطة","ضم العثمانيين للشام ومصر، وقيام الصفويين","صراع العثمانيين والصفويين","ضعف الدولة المغولية بالهند","الحملة الفرنسية وتوسع الاستعمار","إلغاء الخلافة العثمانية واستقلال الدول","العصر الحاضر"];
-  const RT = {
-    "الإمام الشافعي":[[34.5,31.5],[39.8,21.4],[39.6,24.5],[44.4,33.3],[31.2,30]],
-    "الإمام البخاري":[[64.4,39.8],[39.8,21.4],[44.4,33.3],[31.2,30],[64.4,39.8]],
-    "الإمام الغزالي":[[59.5,36.5],[58.8,36.2],[44.4,33.3],[36.3,33.5],[59.5,36.5]]
-  };
-  const TOURS = [
-    { title:"رحلة تدوين المذاهب الأربعة", desc:"الأئمة الأربعة مع أبرز تلاميذهم ومواطنهم.", names:["الإمام أبو حنيفة","الإمام مالك","الإمام الشافعي","الإمام أحمد","محمد بن الحسن الشيباني","الربيع بن سليمان المرادي"] },
-    { title:"أعلام النساء في الحديث والفقه", desc:"مختارات من العالمات الموثّقات في الأطلس.", names:WOMEN },
-    { title:"مدرسة تريم (العلوية)", desc:"من الإمام الحداد حتى العلماء المعاصرين.", names:["أحمد بن عيسى المهاجر","الفقيه المقدم","الإمام الحداد","عبد الله بن حسين بن طاهر","عمر بن حفيظ","علي الجفري"] },
-    { title:"أئمة الحديث والسنن", desc:"أصحاب الكتب الستة والحفاظ.", names:["الإمام البخاري","الإمام مسلم","أبو داود","الترمذي","النسائي","ابن ماجه","ابن حجر العسقلاني"] }
-  ];
-
-  // ===================== 2) دوال مساعدة =====================
-  const $ = s => document.querySelector(s);
-  const el = (t, props = {}, ...children) => {
-    const e = document.createElement(t);
-    for (const [k, v] of Object.entries(props)) {
-      if (k === "class") e.className = v;
-      else if (k === "onclick") e.onclick = v;
-      else if (k === "href") { e.href = v; e.target = "_blank"; e.rel = "noopener"; }
-      else e.setAttribute(k, v);
-    }
-    children.forEach(c => { if (c != null && c !== false) e.append(c); });
-    return e;
-  };
-  const norm = s => (s || "").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase();
-  const keySort = n => yr[n] > 0 ? yr[n] : yr[n] < 0 ? 9998 : 9999;
-  const getCentury = n => yr[n] > 0 ? Math.ceil(yr[n] / 100) : (yr[n] < 0 ? 15 : 0);
-  const countryOf = n => { const i = full.findIndex(a => a.includes(n)); return i >= 0 ? D[i] : null; };
-  const fiqhOf = n => M[n] || (yr[n] > 0 && yr[n] <= 130 ? "قبل تدوين المذاهب" : "غير محدد");
-  const athar = new Set("أبو بكر البغوي،أبو إسماعيل الهروي،عبد القادر الجيلاني،ابن الجوزي،ابن قدامة المقدسي،ابن تيمية،ابن القيم،ابن رجب،شمس الدين الذهبي،ابن كثير".split("،"));
-  const aqidaOf = n => athar.has(n) ? (n==="ابن الجوزي"?"حنبلي وله ميل للتأويل":n==="ابن كثير"?"أثري (مختلف في نسبته)":"أثري")
-    : n==="ابن حزم الأندلسي"?"ظاهري" : n==="محيي الدين بن عربي"?"منهج صوفي خاص"
-    : yr[n]>0 && yr[n]<=260 ? "منهج السلف"
-    : n==="أبو الحسن الأشعري"?"إمام الأشاعرة" : n==="أبو منصور الماتريدي"?"إمام الماتريدية"
-    : M[n]==="حنفي"?"ماتريدي (تقديري)" : /شافعي|مالكي/.test(M[n]||"")?"أشعري (تقديري)" : "غير محدد";
-  const tariqaOf = n => [...new Set([S[n], ...Object.keys(Q).filter(k => Q[k].includes(n))].filter(Boolean))];
-  const yearText = n => yr[n] > 0 ? `توفي ${yr[n]} هـ (القرن ${getCentury(n)})` : yr[n] < 0 ? "معاصر" : "تاريخ الوفاة غير محدد";
-  const allScholars = [...new Set(full.flat())].filter(Boolean);
-
-  function findPathToProphet(start, getParents) {
-    const q = [[start]], seen = new Set([start]);
-    while (q.length) {
-      const p = q.shift(), x = p[p.length - 1];
-      if (x === P) return p;
-      for (const nxt of getParents(x) || []) {
-        if (!seen.has(nxt)) { seen.add(nxt); q.push([...p, nxt]); }
-      }
-    }
-    return null;
-  }
-  function getSanad(n) {
-    const p = [n];
-    while (H[p[p.length - 1]]) p.push(H[p[p.length - 1]]);
-    const r = findPathToProphet(p[p.length - 1], x => T[x]);
-    return r ? p.concat(r.slice(1)) : null;
-  }
-
-  // ===================== 3) الحالة المحلية والمحفوظات =====================
-  let state = {
-    countryIdx: -1, // -1 = كل الدول
-    century: 0,
-    query: "",
-    madhhab: "",
-    tariqa: "",
-    school: "",
-    special: "",
-    trip: null,
-    selectedScholar: null,
-    detailTab: "bio",
-    history: [],
-    zoom: 1,
-    timer: null
-  };
-  const BM_KEY = "atlas_bookmarks_v2";
-  const THEME_KEY = "atlas_theme_v2";
-  let bookmarks = new Set(JSON.parse(localStorage.getItem(BM_KEY) || "[]"));
-  const saveBM = () => {
-    localStorage.setItem(BM_KEY, JSON.stringify([...bookmarks]));
-    $("#bmCount").textContent = bookmarks.size;
-  };
-  saveBM();
-
-  const savedTheme = localStorage.getItem(THEME_KEY);
-  if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
-
-  // ===================== 4) الكرة الأرضية (D3) =====================
-  const svg = d3.select("#globe");
-  const tooltip = $("#tooltip");
-  const proj = d3.geoOrthographic().translate([200,200]).scale(190).rotate([-48,-26]);
-  const geoPath = d3.geoPath(proj);
-  const sea = svg.append("path").datum({type:"Sphere"}).style("fill","var(--sea)");
-  const grid = svg.append("path").datum(d3.geoGraticule10()).style("fill","none").style("stroke","var(--line)").style("opacity",.3);
-  let land = [];
-  try { land = topojson.feature(Datamap.prototype.worldTopo, Datamap.prototype.worldTopo.objects.world).features; } catch(e) {}
-  const L = svg.append("g").selectAll("path").data(land).join("path").style("fill","var(--land)").style("stroke","var(--line)").style("stroke-width",.5);
-  const tripPath = svg.append("path").style("fill","none").style("stroke","var(--gold)").style("stroke-width",2.5).style("stroke-dasharray","6 4");
-  const pins = svg.append("g").selectAll("g").data(D).join("g").style("cursor","pointer");
-  const dots = pins.append("circle").style("fill","var(--gold)").style("stroke","var(--panel)").style("stroke-width",1.5);
-  const counts = pins.append("text").attr("text-anchor","middle").attr("dy",".35em").style("font","700 9.5px Tajawal").style("fill","#0b2621");
-  const labels = pins.append("text").attr("y",21).attr("text-anchor","middle").text(d => d.n.split(" (")[0]).style("font","700 8.5px Tajawal").style("fill","var(--ink)").style("paint-order","stroke").style("stroke","var(--land)").style("stroke-width",3);
-
-  function getFilteredList(ignoreCountry = false) {
-    const q = norm(state.query.trim());
-    let pool = ignoreCountry || state.countryIdx < 0 ? allScholars : D[state.countryIdx].a;
-    return pool.filter(n => {
-      if (state.century && getCentury(n) !== state.century) return false;
-      if (state.madhhab && !fiqhOf(n).includes(state.madhhab)) return false;
-      if (state.tariqa && !tariqaOf(n).includes(state.tariqa)) return false;
-      if (state.school && !(SCH[state.school] || "").includes(n)) return false;
-      if (state.special === "women" && !WOMEN.includes(n)) return false;
-      if (state.special === "documented" && !INFO[n]) return false;
-      if (state.special === "contemporary" && yr[n] !== -1) return false;
-      if (state.special === "bookmarks" && !bookmarks.has(n)) return false;
-      if (q) {
-        const cName = countryOf(n)?.n || "";
-        const books = INFO[n]?.[1] || "";
-        if (!norm(n + " " + cName + " " + books).includes(q)) return false;
-      }
-      return true;
-    }).sort((a,b) => keySort(a) - keySort(b));
-  }
-
-  function countryVisibleCount(idx) {
-    const prev = state.countryIdx;
-    state.countryIdx = idx;
-    const cnt = getFilteredList(false).length;
-    state.countryIdx = prev;
-    return cnt;
-  }
-
-  function drawGlobe() {
-    proj.scale(190 * state.zoom);
-    sea.attr("d", geoPath);
-    grid.attr("d", geoPath);
-    L.attr("d", geoPath);
-    tripPath.attr("d", state.trip ? geoPath(state.trip) : null);
-    const center = proj.invert([200,200]);
-    pins.each(function(d, i) {
-      const cnt = countryVisibleCount(i);
-      const visible = d3.geoDistance(d.p, center) < 1.52 && cnt > 0;
-      const g = d3.select(this);
-      g.attr("display", visible ? null : "none");
-      if (visible) {
-        const [x,y] = proj(d.p);
-        g.attr("transform", `translate(${x},${y})`);
-        g.select("circle").attr("r", (i === state.countryIdx ? 3 : 0) + 7 + Math.sqrt(cnt));
-        g.selectAll("text").filter((_, idx) => idx === 0).text(cnt);
-      }
-    });
-  }
-
-  pins.on("click", (_, d) => {
-    const idx = D.indexOf(d);
-    state.countryIdx = idx;
-    proj.rotate([-d.p[0], -d.p[1]]);
-    switchTab("explore");
-    closeDetail();
-    render();
-  }).on("mousemove", (e, d) => {
-    const cnt = countryVisibleCount(D.indexOf(d));
-    const rect = svg.node().parentElement.getBoundingClientRect();
-    tooltip.textContent = `${d.n}: ${cnt} عالم`;
-    tooltip.style.left = `${e.clientX - rect.left + 12}px`;
-    tooltip.style.top = `${e.clientY - rect.top - 10}px`;
-    tooltip.style.opacity = "1";
-  }).on("mouseleave", () => { tooltip.style.opacity = "0"; });
-
-  svg.call(d3.drag().on("drag", e => {
-    const r = proj.rotate(), f = 0.3 / state.zoom;
-    proj.rotate([r[0] + e.dx * f, Math.max(-80, Math.min(80, r[1] - e.dy * f))]);
-    drawGlobe();
-  }));
-  $("#zoomIn").onclick = () => { state.zoom = Math.min(4, state.zoom * 1.35); drawGlobe(); };
-  $("#zoomOut").onclick = () => { state.zoom = Math.max(0.8, state.zoom / 1.35); drawGlobe(); };
-  $("#resetGlobe").onclick = () => { state.zoom = 1; state.trip = null; $("#tripSelect").value = ""; proj.rotate([-48,-26]); drawGlobe(); };
-
-  // ===================== 5) العرض والقوائم =====================
-  function renderChips() {
-    const wrap = $("#countryChips");
-    wrap.replaceChildren();
-    wrap.append(el("button", { "aria-pressed": state.countryIdx === -1, onclick: () => { state.countryIdx = -1; render(); } }, "🌍 كل الدول"));
-    D.forEach((d, i) => {
-      const cnt = countryVisibleCount(i);
-      if (!cnt) return;
-      wrap.append(el("button", {
-        "aria-pressed": state.countryIdx === i,
-        onclick: () => { state.countryIdx = i; proj.rotate([-d.p[0], -d.p[1]]); render(); }
-      }, `${d.n.split(" (")[0]} (${cnt})`));
-    });
-  }
-
-  function renderList() {
-    const items = getFilteredList(false);
-    const title = state.countryIdx === -1 ? "كل الدول" : D[state.countryIdx].n;
-    $("#listTitle").textContent = `${title} (${items.length})`;
-    $("#resultsMeta").textContent = `إجمالي المعروض: ${items.length} من ${allScholars.length}`;
-    const ul = $("#scholarList");
-    ul.replaceChildren();
-    if (!items.length) {
-      ul.append(el("li", { class:"note" }, "لا توجد نتائج مطابقة للفلاتر الحالية."));
-      return;
-    }
-    items.forEach(n => {
-      const c = countryOf(n);
-      const li = el("li", { onclick: () => openDetail(n, true) },
-        el("div", {},
-          el("b", {}, n),
-          el("div", { class:"meta" }, `${yearText(n)}${c ? " • " + c.n : ""}`),
-          el("div", { class:"badges" },
-            fiqhOf(n) !== "غير محدد" ? el("span", { class:"badge" }, fiqhOf(n)) : null,
-            INFO[n] ? el("span", { class: INFO[n][3]==="موثّق" ? "badge ok" : "badge warn" }, INFO[n][3]) : null
-          )
-        ),
-        bookmarks.has(n) ? el("span", { title:"محفوظ" }, "🔖") : null
-      );
-      ul.append(li);
-    });
-  }
-
-  function openDetail(n, pushHistory = true) {
-    if (pushHistory && state.selectedScholar && state.selectedScholar !== n) state.history.push(state.selectedScholar);
-    state.selectedScholar = n;
-    const c = countryOf(n);
-    if (c) { proj.rotate([-c.p[0], -c.p[1]]); drawGlobe(); }
-    location.hash = encodeURIComponent(n);
-
-    $("#listView").classList.add("hidden");
-    $("#detailView").classList.remove("hidden");
-    $("#detailName").textContent = n;
-    $("#bookmarkToggle").textContent = bookmarks.has(n) ? "🔖 محفوظ" : "☆ حفظ";
-    $("#bookmarkToggle").classList.toggle("active", bookmarks.has(n));
-
-    const bc = $("#breadcrumbs");
-    bc.replaceChildren(
-      el("button", { onclick: closeDetail }, "↩ القائمة"),
-      state.history.length ? el("button", { onclick: () => { const prev = state.history.pop(); openDetail(prev, false); } }, `‹ السابق (${state.history[state.history.length-1]})`) : null
-    );
-
-    const badges = $("#detailBadges");
-    badges.replaceChildren(
-      c ? el("span", { class:"badge" }, c.n) : null,
-      el("span", { class:"badge" }, yearText(n)),
-      INFO[n] ? el("span", { class: INFO[n][3]==="موثّق"?"badge ok":"badge warn" }, INFO[n][3]) : el("span", { class:"badge" }, "بحاجة لتوثيق تفصيلي")
-    );
-    renderDetailBody();
-  }
-
-  function closeDetail() {
-    state.selectedScholar = null;
-    state.history = [];
-    $("#detailView").classList.add("hidden");
-    $("#listView").classList.remove("hidden");
-  }
-
-  function renderDetailBody() {
-    const n = state.selectedScholar;
-    const body = $("#detailBody");
-    body.replaceChildren();
-    document.querySelectorAll("[data-dtab]").forEach(b => b.classList.toggle("active", b.dataset.dtab === state.detailTab));
-
-    if (state.detailTab === "bio") {
-      const box = el("div", { class:"detail-box" },
-        el("p", {}, el("b", {}, "المذهب الفقهي: "), fiqhOf(n)),
-        el("p", {}, el("b", {}, "المدرسة العقدية: "), aqidaOf(n)),
-        el("p", {}, el("b", {}, "الطريقة الصوفية: "), tariqaOf(n).join("، ") || "غير مسجلة"),
-        INFO[n] ? el("p", {}, el("b", {}, "ترجمة مختصرة: "), INFO[n][0]) : el("p", { class:"note" }, "لا توجد ترجمة موسّعة مسجلة بعد لهذا العالم."),
-        INFO[n]?.[2] ? el("p", {}, el("a", { class:"link", href: INFO[n][2] }, "🔗 فتح المصدر المرجعي")) : null
-      );
-      body.append(box);
-    } else if (state.detailTab === "chains") {
-      let hasChain = false;
-      for (const k in Q) {
-        const j = Q[k].indexOf(n);
-        if (j > 0) {
-          hasChain = true;
-          const ol = el("ol", { class:"chain" });
-          Q[k].slice(0, j + 1).reverse().forEach(x => ol.append(el("li", {}, el("button", { onclick: () => openDetail(x) }, x))));
-          body.append(el("div", { class:"detail-box" }, el("b", {}, `سند ${k}`), ol));
-        }
-      }
-      const s = n === P ? null : getSanad(n);
-      if (s && (H[n] || !hasChain)) {
-        const ol = el("ol", { class:"chain" });
-        s.forEach(x => ol.append(el("li", {}, el("button", { onclick: () => openDetail(x) }, x))));
-        body.append(el("div", { class:"detail-box" }, el("b", {}, hasChain ? "سند آخر" : "السند إلى النبي ﷺ"), ol));
-      }
-      const teachers = [...(T[n] || [])];
-      const students = Object.keys(T).filter(x => T[x].has(n)).sort((a,b) => keySort(a) - keySort(b));
-      body.append(el("div", { class:"detail-box" },
-        el("b", {}, `شيوخه (${teachers.length}):`),
-        el("div", { class:"inline-btns" }, ...(teachers.length ? teachers.map(x => el("button", { onclick: () => openDetail(x) }, x)) : [el("span", { class:"note" }, "غير مسجل")]))
-      ));
-      body.append(el("div", { class:"detail-box" },
-        el("b", {}, `تلاميذه (${students.length}):`),
-        el("div", { class:"inline-btns" }, ...(students.length ? students.map(x => el("button", { onclick: () => openDetail(x) }, x)) : [el("span", { class:"note" }, "غير مسجل")]))
-      ));
-    } else {
-      const box = el("div", { class:"detail-box" },
-        el("p", {}, el("b", {}, "أبرز المؤلفات: "), INFO[n]?.[1] || "غير مسجلة بعد.")
-      );
-      if (RT[n]) {
-        box.append(el("button", { class:"active", onclick: () => { state.trip = { type:"LineString", coordinates: RT[n] }; $("#tripSelect").value = n; proj.rotate([-45,-30]); drawGlobe(); } }, "🗺️ اعرض خط رحلته على الكرة"));
-      }
-      body.append(box);
-    }
-  }
-
-  function render() {
-    const centCnt = state.century ? allScholars.filter(n => getCentury(n) === state.century).length : allScholars.length;
-    $("#centuryLabel").textContent = state.century ? `القرن ${state.century} الهجري` : "كل القرون الهجرية";
-    $("#centuryCount").textContent = `(${centCnt} عالم)`;
-    $("#centuryEvent").textContent = EV[state.century] || "استعراض جميع العلماء عبر العصور.";
-    renderChips();
-    renderList();
-    drawGlobe();
-  }
-
-  // ===================== 6) التبويبات والمقارنة والمسارات =====================
-  function switchTab(id) {
-    document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
-    ["explore","compare","tours","books"].forEach(t => $(`#tab-${t}`).classList.toggle("hidden", t !== id));
-  }
-  document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
-  document.querySelectorAll("[data-dtab]").forEach(b => b.onclick = () => { state.detailTab = b.dataset.dtab; renderDetailBody(); });
-
-  // مقارنة وعلاقة
-  function runCompare() {
-    const x = $("#cmpA").value.trim(), z = $("#cmpB").value.trim();
-    const out = $("#cmpResult");
-    out.replaceChildren();
-    if (!x || !z) return out.append(el("p", { class:"note" }, "اختر اسمين صحيحين من القائمة أولًا."));
-    const sameEra = yr[x] > 0 && yr[z] > 0 ? (Math.abs(yr[x] - yr[z]) <= 60 ? "نعم، متقاربان/متعاصران زمنيًا" : `بين وفاتيهما ${Math.abs(yr[x] - yr[z])} سنة`) : "غير محدد زمنيًا";
-    out.append(el("div", { class:"compare-grid" },
-      el("div", { class:"detail-box" }, el("b", {}, x), el("div", { class:"meta" }, yearText(x)), el("div", { class:"meta" }, countryOf(x)?.n || ""), el("div", { class:"meta" }, fiqhOf(x))),
-      el("div", { class:"detail-box" }, el("b", {}, z), el("div", { class:"meta" }, yearText(z)), el("div", { class:"meta" }, countryOf(z)?.n || ""), el("div", { class:"meta" }, fiqhOf(z)))
-    ));
-    out.append(el("div", { class:"detail-box" }, el("b", {}, "التعاصر الزمني: "), sameEra));
-
-    const q = [[x]], seen = new Set([x]);
-    let found = null;
-    while (q.length) {
-      const p = q.shift(), c = p[p.length - 1];
-      if (c === z) { found = p; break; }
-      const neighbors = [...(T[c] || []), ...Object.keys(T).filter(k => T[k].has(c))];
-      for (const nxt of neighbors) {
-        if (nxt !== P && !seen.has(nxt)) { seen.add(nxt); q.push([...p, nxt]); }
-      }
-    }
-    if (found) {
-      const ol = el("ol", { class:"chain" });
-      found.forEach(n => ol.append(el("li", {}, el("button", { onclick: () => { switchTab("explore"); openDetail(n); } }, n))));
-      out.append(el("div", { class:"detail-box" }, el("b", {}, `أقرب صلة مسجلة (${found.length - 1} خطوة):`), ol));
-    } else {
-      out.append(el("div", { class:"detail-box note" }, "لا توجد صلة مباشرة أو غير مباشرة مسجلة بينهما في البيانات الحالية."));
-    }
-  }
-  $("#cmpBtn").onclick = runCompare;
-  $("#cmpSwap").onclick = () => { const a = $("#cmpA").value; $("#cmpA").value = $("#cmpB").value; $("#cmpB").value = a; };
-
-  // المسارات والكتب
-  const toursList = $("#toursList");
-  TOURS.forEach(t => {
-    toursList.append(el("div", { class:"detail-box" },
-      el("b", {}, t.title),
-      el("p", { class:"note", style:"margin:4px 0 8px" }, t.desc),
-      el("div", { class:"inline-btns" }, ...t.names.map(n => el("button", { onclick: () => { switchTab("explore"); openDetail(n); } }, n)))
-    ));
-  });
-  const booksList = $("#booksList");
-  Object.entries(BK).forEach(([title, chainStr]) => {
-    const ol = el("ol", { class:"chain" });
-    chainStr.split("،").forEach(n => ol.append(el("li", {}, el("button", { onclick: () => { switchTab("explore"); openDetail(n); } }, n))));
-    booksList.append(el("div", { class:"detail-box" }, el("b", {}, title), ol));
-  });
-
-  // ===================== 7) تهيئة الفلاتر والأحداث =====================
-  [...new Set(Object.values(S))].sort().forEach(v => $("#filterTariqa").append(el("option", { value:v }, v)));
-  Object.keys(SCH).forEach(v => $("#filterSchool").append(el("option", { value:v }, v)));
-  Object.keys(RT).forEach(v => $("#tripSelect").append(el("option", { value:v }, v)));
-  allScholars.forEach(n => $("#allNamesList").append(el("option", { value:n })));
-
-  $("#searchInput").oninput = e => { state.query = e.target.value; render(); };
-  $("#filterMadhhab").onchange = e => { state.madhhab = e.target.value; render(); };
-  $("#filterTariqa").onchange = e => { state.tariqa = e.target.value; render(); };
-  $("#filterSchool").onchange = e => { state.school = e.target.value; render(); };
-  $("#filterSpecial").onchange = e => { state.special = e.target.value; render(); };
-  $("#clearFilters").onclick = () => {
-    state.countryIdx = -1; state.century = 0; state.query = ""; state.madhhab = ""; state.tariqa = ""; state.school = ""; state.special = "";
-    $("#searchInput").value = ""; $("#centuryRange").value = 0;
-    ["#filterMadhhab","#filterTariqa","#filterSchool","#filterSpecial"].forEach(s => $(s).value = "");
-    render();
-  };
-  $("#tripSelect").onchange = e => {
-    state.trip = e.target.value ? { type:"LineString", coordinates: RT[e.target.value] } : null;
-    if (state.trip) proj.rotate([-45,-30]);
-    drawGlobe();
-  };
-
-  $("#centuryRange").oninput = e => { state.century = +e.target.value; render(); };
-  $("#prevCent").onclick = () => { state.century = Math.max(0, state.century - 1); $("#centuryRange").value = state.century; render(); };
-  $("#nextCent").onclick = () => { state.century = Math.min(15, state.century + 1); $("#centuryRange").value = state.century; render(); };
-  $("#playCent").onclick = () => {
-    if (state.timer) { clearInterval(state.timer); state.timer = null; $("#playCent").textContent = "▶ تشغيل"; return; }
-    $("#playCent").textContent = "⏸ إيقاف";
-    state.timer = setInterval(() => {
-      state.century = (state.century % 15) + 1;
-      $("#centuryRange").value = state.century;
-      render();
-    }, 2200);
-  };
-
-  $("#bookmarkToggle").onclick = () => {
-    const n = state.selectedScholar; if (!n) return;
-    if (bookmarks.has(n)) bookmarks.delete(n); else bookmarks.add(n);
-    saveBM();
-    $("#bookmarkToggle").textContent = bookmarks.has(n) ? "🔖 محفوظ" : "☆ حفظ";
-    $("#bookmarkToggle").classList.toggle("active", bookmarks.has(n));
-  };
-  $("#bookmarksBtn").onclick = () => {
-    state.special = "bookmarks";
-    $("#filterSpecial").value = "bookmarks";
-    switchTab("explore");
-    closeDetail();
-    render();
-  };
-  $("#shareBtn").onclick = () => {
-    navigator.clipboard?.writeText(location.href);
-    $("#shareBtn").textContent = "✓ تم النسخ";
-    setTimeout(() => $("#shareBtn").textContent = "🔗 نسخ رابط", 1600);
-  };
-  $("#themeBtn").onclick = () => {
-    const cur = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", cur);
-    localStorage.setItem(THEME_KEY, cur);
-  };
-  $("#printBtn").onclick = () => window.print();
-
-  // بطاقة عالم اليوم
-  const dailyPool = Object.keys(INFO);
-  const dailyName = dailyPool[new Date().getDate() % dailyPool.length];
-  $("#dailyCard").replaceChildren(
-    el("div", {}, el("strong", {}, "✨ عالم اليوم: "), el("b", {}, dailyName), el("div", { class:"note" }, INFO[dailyName][0])),
-    el("button", { class:"active", onclick: () => { switchTab("explore"); openDetail(dailyName); } }, "عرض البطاقة")
-  );
-
-  // تحميل عالم من الرابط مباشرة إن وجد
-  const initialHash = decodeURIComponent((location.hash || "").slice(1));
-  render();
-  if (initialHash && allScholars.includes(initialHash)) openDetail(initialHash, false);
-})();
+11|أبو عزة المهاجي:0،محمد بن الحبيب البوزيدي:1327،أحمد بن مصطفى العلاوي:1353`.split("\n").forEach(l=>{const[i,v]=l.split("|");v.split("،").forEach(e=>{const[n,y]=e.split(":");yr[n]=+y;if(!full.some(a=>a.includes(n)))full[i].push(n)})});
+full.forEach(a=>{const j=a.indexOf("");if(j>=0)a.splice(j,1)});
+// المذهب الفقهي
+const q=Q["النقشبندية"];
+q.slice(10,31).concat(q.slice(-2)).forEach(n=>M[n]="حنفي");q.slice(31,40).forEach(n=>M[n]="شافعي");
+full[15].forEach(n=>M[n]=M[n]||"حنفي");
+[...full[10],...full[11],"محمد وفا","علي وفا","داود الباخلي"].forEach(n=>M[n]=M[n]||"مالكي");
+M["علي جمعة"]="شافعي";M["عبد الله بن الصديق الغماري"]="مالكي ثم شافعي";M["ابن حزم الأندلسي"]="ظاهري";
+const fiqh=n=>M[n]||(yr[n]>0&&yr[n]<=130?"قبل تدوين المذاهب":"غير محدد");
+// المذهب العقدي (تقديري حسب العصر والمدرسة)
+const athar="أبو بكر البغوي،أبو إسماعيل الهروي،عبد القادر الجيلاني،ابن الجوزي،ابن قدامة المقدسي،ابن تيمية،ابن القيم،ابن رجب،شمس الدين الذهبي،ابن كثير".split("،");
+const aqida=n=>athar.includes(n)?(n==="ابن الجوزي"?"حنبلي، وله ميل للتأويل":n==="ابن كثير"?"أثري (ومختلف في نسبته)":"أثري")
+:n==="ابن حزم الأندلسي"?"مذهب خاص به (ظاهري)":n==="محيي الدين بن عربي"?"مذهب صوفي خاص، محل خلاف"
+:yr[n]>0&&yr[n]<=260?"على منهج السلف (قبل المدارس الكلامية)"
+:n==="أبو الحسن الأشعري"?"إمام الأشاعرة":n==="أبو منصور الماتريدي"?"إمام الماتريدية"
+:M[n]==="حنفي"?"ماتريدي (تقديري)":/شافعي|مالكي/.test(M[n]||"")?"أشعري (تقديري)":"غير محدد";
+// بطاقة مرقمة
+document.head.insertAdjacentHTML("beforeend","<style>#list li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}ol{list-style:none;padding:0;margin:8px 0;counter-reset:s}ol li{counter-increment:s;display:flex;gap:10px;align-items:center}#list ol li{margin:0 0 6px}ol li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:var(--pin);color:var(--bg);text-align:center;font-weight:700}#chips{max-height:120px;overflow:auto}</style>");
+detail=n=>{
+ const ul=$("#list");ul.replaceChildren();$("#t").textContent=n;
+ const add=el=>{const li=document.createElement("li");li.style.display="block";li.append(...el);ul.append(li)};
+ const btn=(t,f)=>{const b=document.createElement("button");b.textContent=t;b.onclick=e=>{e.stopPropagation();f()};return b};
+ const h=t=>{const b=document.createElement("b");b.textContent=t;return b};
+ const chain=(title,a)=>{const o=document.createElement("ol");a.forEach(x=>{const li=document.createElement("li");li.append(btn(x,()=>detail(x)));o.append(li)});add([h(title),o])};
+ ul.append(btn("رجوع للقائمة",()=>allMode?showAll():pick(sel)));
+ const i=full.findIndex(a=>a.includes(n));
+ [["البلد",i<0?"غير محدد":D[i].n],["الزمن",yr[n]>0?"توفي "+yr[n]+" هـ":yr[n]<0?"معاصر":"غير محدد"],["المذهب الفقهي",fiqh(n)],["العقيدة",aqida(n)],["الطريقة",[...new Set([S[n],...Object.keys(Q).filter(k=>Q[k].includes(n))].filter(Boolean))].join("، ")||"غير مسجلة"]].forEach(([k,v])=>add([h(k+": "),v]));
+ let inQ=false;
+ for(const k in Q){const j=Q[k].indexOf(n);if(j>0){inQ=true;chain("سند "+k,Q[k].slice(0,j+1).reverse())}}
+ const s=n===P?0:sanad(n);
+ if(s&&(H[n]||!inQ))chain(inQ?"سند آخر (من ملفك وإضافاته)":"السند",s);
+ if(!s&&!inQ&&n!==P)add([h("السند: "),"غير مسجل عندي"]);
+ for(const [t,a] of [["شيوخه",[...(T[n]||[])]],["تلاميذه",Object.keys(T).filter(x=>T[x].has(n))]])
+  if(a.length)add([h(t+": "),...a.map(x=>btn(x,()=>detail(x)))]);
+};
+// كل الدول + أسماء الدول على الكرة
+let allMode=false;
+const showAll=()=>{allMode=true;const r=D.flatMap(d=>d.a.map(a=>[a,d])).sort((a,b)=>key(a[0])-key(b[0]));show("كل الدول ("+r.length+")",r);[...$("#chips").children].forEach(b=>b.setAttribute("aria-pressed",b===ab))};
+const onePick=pick;
+pick=d=>{allMode=false;onePick(d);[...$("#chips").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===d.n))};
+const ab=document.createElement("button");ab.textContent="🌍 كل الدول";ab.onclick=showAll;$("#chips").prepend(ab);
+pins.append("text").attr("y",22).attr("text-anchor","middle").text(d=>d.n.split(" (")[0]).style("font","700 9px Tajawal").style("fill","var(--ink)").style("paint-order","stroke").style("stroke","var(--land)").style("stroke-width",3);
+$("#c").oninput=()=>{const a=allMode;century();if(a)showAll()};
+century();
+// مشايخ معاصرون ومصادرهم، وعالِمات
+const push=(i,n,y)=>{yr[n]=y;if(!full.some(a=>a.includes(n)))full[i].push(n)};
+[[8,"أحمد الطيب",-1],[8,"أسامة الأزهري",-1],[8,"يسري جبر",-1],[0,"علي الجفري",-1],[0,"عائشة أم المؤمنين",58],[8,"السيدة نفيسة",208],[0,"كريمة المروزية",463],[7,"فاطمة السمرقندية",581]].forEach(a=>push(...a));
+link(T,[P+">عائشة أم المؤمنين>عروة بن الزبير","عمر بن حفيظ>علي الجفري","عبد القادر السقاف>علي الجفري","محمد علوي المالكي>علي الجفري","أحمد مشهور الحداد>علي الجفري","حامد بن علوي الحداد>علي الجفري","زين بن سميط>علي الجفري","أبو بكر المشهور>علي الجفري","علي جمعة>أسامة الأزهري","عبد الله بن الصديق الغماري>يسري جبر"]);
+Object.assign(H,{"علي الجفري":"عمر بن حفيظ","أسامة الأزهري":"علي جمعة","يسري جبر":"عبد الله بن الصديق الغماري","عبد الله بن الصديق الغماري":"محمد بن الصديق الغماري"});
+["أحمد الطيب","أسامة الأزهري","يسري جبر","علي الجفري"].forEach(n=>M[n]="شافعي");M["أحمد الطيب"]="مالكي";
+S["يسري جبر"]="الصديقية الشاذلية";S["أحمد الطيب"]="الخلوتية";
+const NAS="علي الجفري،عبد الرحمن،علي،محمد،علوي،علي،علوي،علي،أحمد،علوي،عبد الرحمن مولى العرشة،محمد،عبد الله التريسي،علوي الخواص،أبو بكر الجفري،محمد،علي،محمد،أحمد الشهيد،الفقيه المقدم محمد،علي،محمد صاحب مرباط،علي خالع قسم،علوي،محمد،علوي،عبيد الله،أحمد المهاجر،عيسى،محمد النقيب،علي العريضي،جعفر الصادق،محمد الباقر،علي زين العابدين،الحسين،علي بن أبي طالب وفاطمة الزهراء،النبي محمد ﷺ".split("،");
+const INFO={
+"علي الجفري":["داعية وُلد بجدة سنة 1971م، ومؤسس مؤسسة طابة.","معالم السلوك للمرأة المسلمة","https://areq.net/m/علي_الجفري.html"],
+"أحمد الطيب":["شيخ الأزهر، وُلد بالأقصر سنة 1946م. سنده المتصل لم أتأكد منه.","الجانب النقدي في فلسفة أبي البركات البغدادي، مدخل لدراسة المنطق القديم، مفهوم الجهاد في الإسلام","https://www.aljazeera.net/encyclopedia/2014/11/30/%D8%A3%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B7%D9%8A%D8%A8"],
+"أسامة الأزهري":["عالم أزهري ووزير الأوقاف، وُلد سنة 1976م. ربطه بالشيخ علي جمعة يحتاج توثيقاً.","أسانيد المصريين، معجم الشيوخ، إحياء علوم الحديث، جمهرة أعلام الأزهر","https://awkafonline.gov.eg/current-minister"],
+"يسري جبر":["عالم أزهري من القاهرة، منتسب للصديقية الشاذلية. أخذه المباشر عن الغماري يحتاج توثيقاً.","الصلوات اليسرية","https://foulabook.com/index.php/ar/author/كتب-يسري-رشدي-السيد-جبر-الحسني-pdf"],
+"علي جمعة":["مفتي الديار المصرية الأسبق، وُلد سنة 1952م.","الحكم الشرعي عند الأصوليين، المدخل إلى دراسة المذاهب الفقهية","https://www.dar-alifta.org/ar/ourreligion/details/30"],
+"الإمام الشافعي":["وُلد بغزة 150 هـ، وطلب العلم بمكة والمدينة وبغداد، وتوفي بمصر.","الأم، الرسالة"],
+"الإمام البخاري":["وُلد ببخارى 194 هـ، ورحل في طلب الحديث.","الجامع الصحيح، الأدب المفرد"],
+"الإمام الغزالي":["حجة الإسلام، من طوس، ودرّس بنظامية بغداد.","إحياء علوم الدين، المستصفى"],
+"الإمام مالك":["إمام دار الهجرة.","الموطأ"],"النووي":["فقيه ومحدث من نوى.","رياض الصالحين، المجموع، الأربعون النووية"],
+"ابن حجر العسقلاني":["حافظ مصري.","فتح الباري، الإصابة"],"جلال الدين السيوطي":["عالم موسوعي مصري.","الإتقان، الدر المنثور"],
+"الإمام الحداد":["إمام من تريم.","النصائح الدينية، رسالة المعاونة"],"عمر بن حفيظ":["مؤسس دار المصطفى بتريم.","الذخيرة المشرفة، خلاصة المدد النبوي"],
+"كريمة المروزية":["محدّثة جاورت بمكة، وكانت من أشهر رواة صحيح البخاري.",""],"السيدة نفيسة":["من آل البيت، عُرفت بالعلم والعبادة بمصر.",""],"عائشة أم المؤمنين":["من أكثر الصحابة رواية وفقهاً.",""],"فاطمة السمرقندية":["فقيهة حنفية بحلب.",""]};
+const BK={"صحيح البخاري (من ابن حجر)":"ابن حجر العسقلاني،إبراهيم التنوخي،أحمد الحجار،الحسين بن الزبيدي،أبو الوقت السجزي،عبد الرحمن الداودي،عبد الله السرخسي،محمد الفربري،الإمام البخاري","موطأ مالك (رواية الليثي)":"يحيى بن يحيى الليثي،الإمام مالك"};
+const SCH={"الأزهر":"أحمد الطيب،علي جمعة،أسامة الأزهري،يسري جبر،عبد الله بن الصديق الغماري","تريم":"الإمام الحداد،عمر بن حفيظ،محمد بن سالم بن حفيظ","ديوبند وسهارنفور":"محمود حسن الديوبندي،خليل أحمد السهارنفوري،محمد زكريا الكاندهلوي","النظامية":"الإمام الجويني،الإمام الغزالي"};
+const EV=["","الخلافة الراشدة ثم الدولة الأموية","نهاية الأمويين وقيام العباسيين وبناء بغداد","تدوين السنة وظهور الدويلات المستقلة","ثلاث خلافات، ودخول البويهيين بغداد","صعود السلاجقة وبداية الحروب الصليبية","الأيوبيون وحطين وتحرير القدس","الغزو المغولي وعين جالوت وقيام المماليك","نشأة العثمانيين وإسلام المغول","فتح القسطنطينية وسقوط غرناطة","ضم العثمانيين للشام ومصر، وقيام الصفويين","صراع العثمانيين والصفويين","ضعف الدولة المغولية بالهند","الحملة الفرنسية وتوسع الاستعمار","إلغاء الخلافة العثمانية واستقلال الدول","العصر الحاضر"];
+const el=(t,x,f)=>{const e=document.createElement(t);if(x)e.textContent=x;if(f)e.onclick=f;return e};
+const box=el("div"),ev=el("p");$("#chips").before(box);$("#c").after(ev);
+const select=(label,items,fn)=>{const s=el("select");[label,...items].forEach(v=>{const o=el("option",v);o.value=v;s.append(o)});s.onchange=()=>{if(s.value!==label)fn(s.value);s.value=label};box.append(s," ")};
+const list=(t,names)=>{allMode=false;show(t,names.map(n=>[n,D[full.findIndex(a=>a.includes(n))]]))};
+const chain=(t,a)=>{$("#t").textContent=t;const o=el("ol");a.forEach(n=>{const li=el("li");li.append(el("button",n,()=>detail(n)));o.append(li)});$("#list").replaceChildren(o)};
+const every=()=>D.flatMap(d=>d.a);
+select("الطريقة",[...new Set(Object.values(S))],v=>list(v,every().filter(n=>S[n]===v)));
+select("المذهب",["حنفي","مالكي","شافعي","حنبلي"],v=>list(v,every().filter(n=>M[n]===v)));
+select("الكتب وأسانيدها",Object.keys(BK),v=>chain(v,BK[v].split("،")));
+select("المدارس",Object.keys(SCH),v=>list(v,SCH[v].split("،")));
+select("العالِمات",["عرض العالِمات"],()=>list("العالِمات",["عائشة أم المؤمنين","أم المؤمنين أم سلمة","السيدة نفيسة","كريمة المروزية","فاطمة السمرقندية"]));
+const RT={"الإمام الشافعي":[[34.5,31.5],[39.8,21.4],[39.6,24.5],[44.4,33.3],[31.2,30]],"الإمام البخاري":[[64.4,39.8],[39.8,21.4],[44.4,33.3],[31.2,30],[64.4,39.8]],"الإمام الغزالي":[[59.5,36.5],[58.8,36.2],[44.4,33.3],[36.3,33.5],[59.5,36.5]]};
+const jp=svg.append("path").style("fill","none").style("stroke","var(--pin)").style("stroke-width",2.5).style("stroke-dasharray","6 4");let trip=null;
+const od=draw;draw=()=>{od();jp.attr("d",trip?path(trip):null)};
+select("رحلات العلماء",Object.keys(RT),v=>{trip={type:"LineString",coordinates:RT[v]};proj.rotate([-45,-30]);draw()});
+const names=el("datalist");names.id="nm";Object.keys(yr).forEach(n=>{const o=el("option");o.value=n;names.append(o)});
+const a=el("input"),b=el("input");[a,b].forEach((i,k)=>{i.setAttribute("list","nm");i.placeholder=k?"العالم الثاني":"العالم الأول"});
+box.append(names,a,b,el("button","ما العلاقة بينهما؟",()=>{const x=a.value.trim(),z=b.value.trim(),q=[[x]],seen=new Set([x]);while(q.length){const p=q.shift(),c=p[p.length-1];if(c===z)return chain("الصلة بين "+x+" و"+z,p);for(const t of [...(T[c]||[]),...Object.keys(T).filter(k=>T[k].has(c))])if(t!==P&&!seen.has(t)){seen.add(t);q.push([...p,t])}}chain("لا توجد صلة مسجلة",[])}));
+let timer;const play=el("button","▶ تشغيل القرون",()=>{if(timer){clearInterval(timer);timer=0;play.textContent="▶ تشغيل القرون";return}play.textContent="إيقاف";let v=0;timer=setInterval(()=>{v=v%15+1;$("#c").value=v;$("#c").oninput()},2500)});
+const rep=el("a","بلّغ عن خطأ");rep.href="https://github.com/onlyokr/scholars-atlas/issues/new";rep.target="_blank";rep.style.color="var(--pin)";
+$("#c").after(play," ",rep);
+const oc=$("#c").oninput;$("#c").oninput=()=>{oc();ev.textContent=EV[+$("#c").value]};
+const odt=detail;detail=n=>{odt(n);const ul=$("#list"),add=(...x)=>{const li=el("li");li.style.display="block";li.append(...x);ul.append(li)};const f=INFO[n];
+ if(f){add(el("b","ترجمة: "),f[0]);if(f[1])add(el("b","من كتبه: "),f[1]);if(f[2]){const l=el("a","المصدر");l.href=f[2];l.target="_blank";l.style.color="var(--pin)";add(l)}}
+ if(n==="علي الجفري"){const o=el("ol");NAS.forEach(x=>{const li=el("li",x);o.append(li)});add(el("b","نسبه (حسب موسوعة المعرفة):"),o)}};
+document.head.insertAdjacentHTML("beforeend","<style>select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px;margin-bottom:6px}#right input{margin-bottom:6px}</style>");
+century();
+showAll();
+const star='url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2780%27 height=%2780%27 fill=%27none%27 stroke=%27%23d9b35f%27 stroke-opacity=%27.13%27%3E%3Cpath d=%27M20 20h40v40H20zM40 12L68 40 40 68 12 40zM0 40h12M68 40h12M40 0v12M40 68v12%27/%3E%3C/svg%3E")';
+document.head.insertAdjacentHTML("beforeend","<style>html:root:root{color-scheme:dark;--bg:#0b2a24;--ink:#f3ead2;--sea:#0f3d36;--land:#2e5d4b;--line:#8a7440;--pin:#e3bd68;--panel:#123a31}body{background-image:"+star+";min-height:100vh}h1{text-align:center;color:var(--pin);border-bottom:3px double var(--pin);padding-bottom:6px}svg{filter:drop-shadow(0 0 18px #d9b35f55)}#list li{border-radius:18px 4px}</style>");
+document.querySelector("h1").textContent="۞ أطلس العلماء ۞";
 </script>
+
+
 </body>
 </html>
