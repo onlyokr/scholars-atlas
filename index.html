@@ -322,6 +322,102 @@ showAll();
 const star='url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2780%27 height=%2780%27 fill=%27none%27 stroke=%27%23d9b35f%27 stroke-opacity=%27.13%27%3E%3Cpath d=%27M20 20h40v40H20zM40 12L68 40 40 68 12 40zM0 40h12M68 40h12M40 0v12M40 68v12%27/%3E%3C/svg%3E")';
 document.head.insertAdjacentHTML("beforeend","<style>html:root:root{color-scheme:dark;--bg:#0b2a24;--ink:#f3ead2;--sea:#0f3d36;--land:#2e5d4b;--line:#8a7440;--pin:#e3bd68;--panel:#123a31}body{background-image:"+star+";min-height:100vh}h1{text-align:center;color:var(--pin);border-bottom:3px double var(--pin);padding-bottom:6px}svg{filter:drop-shadow(0 0 18px #d9b35f55)}#list li{border-radius:18px 4px}</style>");
 document.querySelector("h1").textContent="۞ أطلس العلماء ۞";
+{
+const sp=s=>s.split("،");
+const base=Q["الدرقاوية العلاوية الشاذلية"];
+const darq=base.slice(0,base.indexOf("العربي الدرقاوي")+1);
+const N={
+"الجعفرية الأحمدية الإدريسية":[P,...sp("الحسن بن علي،الحسن البصري،حبيب العجمي،داود الطائي،معروف الكرخي،سري السقطي،محمد الخبير البغدادي،أبو بكر الشبلي،عبد الله التناثري،عبد الرحمن المدني الزيات،عبد السلام بن مشيش،أبو الحسن الشاذلي،أبو العباس المرسي،ياقوت العرش،داود الباخلي،محمد وفا،علي وفا،عبد الكبير الحضرمي،أحمد بن عقبة الحضرمي،أحمد زروق،أحمد بن يوسف الراشدي،علي بن عبد الله السجلماسي،أبو القاسم الغازي،أحمد بن علي الحاجي،عبد الله بن الحسين الرقي،محمد بن ناصر الدرعي،مبارك بن عزي الفيلالي،محمد بن أبي زيان القندوسي،عبد الوهاب التازي،أحمد بن إدريس،محمد بن علي السنوسي،عبد العالي الإدريسي،محمد عبد العالي،صالح الجعفري")],
+"الدرقاوية الشاغورية":[...darq,...sp("أبو عزة المهاجي،محمد بن عبد القادر الباشا،محمد بن قدور الوكيلي،محمد بن الحبيب البوزيدي،أحمد بن مصطفى العلاوي،محمد بن الهاشمي التلمساني،محمد سعيد الكردي،عبد الرحمن الشاغوري")],
+"إجازة الإمام البوطي":[P,...sp("علي بن أبي طالب،الحسن البصري،حبيب العجمي،داود الطائي،معروف الكرخي،سري السقطي،الإمام الجنيد،أبو عمرو الزجاج،أبو عثمان المغربي،أبو طالب المكي،عبد الله بن يوسف الجويني،الإمام الجويني،الإمام الغزالي،محيي الدين محمد بن يحيى النيسابوري،ضياء الدين عمر،فخر الدين الرازي،الكاتبي القزويني،محمود الشيرازي،قطب الدين الرازي،مبارك شاه البخاري،الشريف الجرجاني،محيي السنة الكوشكناري،جلال الدين الدواني،زين الدين البلاتي،حيدر الأول،أحمد بن حيدر،حيدر بن أحمد،إبراهيم بن حيدر،صبغة الله الحيدري،إسماعيل الحيدري،الملا صالح الموصلي،الملا محمود البهديني،خليل الأسعردي،الملا مصطفى،محمد سعيد سيدا،ملا رمضان البوطي،محمد سعيد رمضان البوطي")],
+"الرفاعية":[P,...sp("علي بن أبي طالب،الحسن البصري،حبيب العجمي،داود الطائي،معروف الكرخي،سري السقطي،الإمام الجنيد،أبو بكر الشبلي،علي العجمي،أبو علي الروذباري،غلام بن تركان،أبو الفضل الواسطي،علي الواسطي،أحمد الرفاعي")]};
+Object.assign(Q,N);Object.values(N).forEach(a=>link(T,[a.join(">")]));
+const add=(i,n,y)=>{yr[n]=y;if(!full.some(a=>a.includes(n)))full[i].push(n)};
+[[7,"محمد سعيد رمضان البوطي",1434],[7,"ملا رمضان البوطي",1410],[7,"عبد الرحمن الشاغوري",1425],[7,"محمد سعيد الكردي",0],[7,"محمد بن الهاشمي التلمساني",1381],[8,"صالح الجعفري",1399],[8,"ياقوت العرش",732],[10,"أحمد بن إدريس",1253],[19,"محمد بن علي السنوسي",1276],[13,"أحمد بن زين الحبشي",1144],[13,"علي بن محمد الحبشي",1333],[13,"عبد الله بن عمر الشاطري",1361],[13,"علوي بن عبد الله بن شهاب الدين",1386],[13,"عمر بن أحمد بن سميط",1397],[0,"علوي بن أحمد السقاف",1335],[13,"أحمد مشهور الحداد",1416]].forEach(x=>add(...x));
+link(T,["الإمام الحداد>أحمد بن زين الحبشي"]);
+["أحمد بن زين الحبشي","علي بن محمد الحبشي","عبد الله بن عمر الشاطري","علوي بن عبد الله بن شهاب الدين","عمر بن أحمد بن سميط","علوي بن أحمد السقاف","أحمد مشهور الحداد"].forEach(n=>{M[n]="شافعي";S[n]="العلوية (باعلوي)"});
+M["محمد سعيد رمضان البوطي"]="شافعي";M["صالح الجعفري"]="مالكي";
+// أماكن المقامات
+const PL=Object.fromEntries(`النبي محمد ﷺ|المسجد النبوي المدينة المنورة
+علي بن أبي طالب|مرقد الإمام علي النجف
+سيدنا الحسين|مرقد الإمام الحسين كربلاء
+الإمام أبو حنيفة|جامع الإمام أبي حنيفة الأعظمية بغداد
+الإمام مالك|البقيع المدينة المنورة
+الإمام الشافعي|ضريح الإمام الشافعي القاهرة
+الإمام أحمد|بغداد
+الإمام البخاري|ضريح الإمام البخاري سمرقند
+الترمذي|ضريح الإمام الترمذي ترمذ
+الإمام الغزالي|طوس إيران
+معروف الكرخي|جامع معروف الكرخي بغداد
+الإمام الجنيد|جامع الجنيد البغدادي
+عبد القادر الجيلاني|الحضرة القادرية بغداد
+أحمد الرفاعي|مرقد السيد أحمد الرفاعي العراق
+أبو مدين شعيب الغوث|ضريح سيدي بومدين تلمسان
+عبد السلام بن مشيش|ضريح مولاي عبد السلام بن مشيش
+أبو الحسن الشاذلي|ضريح أبو الحسن الشاذلي حميثرة
+أبو العباس المرسي|مسجد المرسي أبو العباس الإسكندرية
+أحمد البدوي|المسجد الأحمدي طنطا
+محيي الدين بن عربي|جامع الشيخ محيي الدين دمشق
+النووي|ضريح الإمام النووي نوى
+جلال الدين الرومي|متحف مولانا قونية
+خوجة أحمد يسوي|ضريح خوجة أحمد يسوي تركستان
+بهاء الدين النقشبند|مجمع بهاء الدين نقشبند بخارى
+معين الدين الجشتي|درگاه أجمير شريف
+قطب الدين بختيار الكاكي|درگاه قطب الدين بختيار كاكي دلهي
+فريد الدين مسعود گنج شكر|ضريح بابا فريد پاكپتن
+علاء الدين الصابر الكليري|درگاه صابر كليير
+أحمد السرهندي|ضريح الإمام الرباني سرهند
+أحمد زروق|ضريح سيدي أحمد زروق مصراتة
+أحمد بن مصطفى العلاوي|الزاوية العلاوية مستغانم
+الفقيه المقدم|مقبرة زنبل تريم
+الإمام الحداد|مقبرة زنبل تريم
+أبو بكر بن سالم|عينات حضرموت
+علي بن محمد الحبشي|قبة الحبشي سيئون
+صالح الجعفري|مسجد الشيخ صالح الجعفري الدراسة القاهرة
+محمد سعيد رمضان البوطي|ضريح صلاح الدين الأيوبي دمشق
+ناظم الحقاني|زاوية الشيخ ناظم لفكة قبرص`.split("\n").map(l=>l.split("|")));
+const mk=(t,x,f)=>{const e=document.createElement(t);if(x)e.textContent=x;if(f)e.onclick=f;return e};
+const a_=(t,h)=>{const a=mk("a",t);a.href=h;a.target="_blank";a.rel="noopener";a.style.cssText="color:var(--pin);margin-inline-end:14px";return a};
+function poster(n){
+ let chains=Object.values(Q).filter(a=>a.indexOf(n)>0).map(a=>a.slice(0,a.indexOf(n)+1).reverse());
+ const c=chains[0]||sanad(n);if(!c)return alert("لا يوجد سند متصل مسجل");
+ const w=1080,h=360+c.length*66,cv=mk("canvas");cv.width=w;cv.height=h;const g=cv.getContext("2d");
+ g.fillStyle="#0b2a24";g.fillRect(0,0,w,h);g.strokeStyle="#e3bd68";g.lineWidth=5;g.strokeRect(30,30,w-60,h-60);g.lineWidth=1;g.strokeRect(46,46,w-92,h-92);
+ const star=(x,y,r)=>{for(const o of[0,Math.PI/4]){g.beginPath();for(let i=0;i<4;i++){const t=o+i*Math.PI/2;g.lineTo(x+r*Math.cos(t),y+r*Math.sin(t))}g.closePath();g.stroke()}};
+ [[80,80],[w-80,80],[80,h-80],[w-80,h-80]].forEach(p=>star(...p,28));
+ g.textAlign="center";g.direction="rtl";g.fillStyle="#e3bd68";g.font="700 54px Amiri,serif";g.fillText("۞ سند ۞",w/2,130);g.fillText(n,w/2,205,w-160);
+ c.forEach((x,i)=>{const y=290+i*66;g.fillStyle="#f3ead2";g.font="36px Amiri,serif";g.fillText((i+1)+". "+x,w/2,y,w-160);if(i<c.length-1){g.fillStyle="#e3bd68";g.font="22px serif";g.fillText("❖",w/2,y+32)}});
+ g.font="24px Tajawal,sans-serif";g.fillStyle="#e3bd68";g.fillText("أطلس العلماء — يحتاج مراجعة أهل الاختصاص",w/2,h-62);
+ const a=mk("a");a.download="sanad.png";a.href=cv.toDataURL("image/png");document.body.append(a);a.click();a.remove()}
+const d1=detail;
+detail=n=>{d1(n);const ul=$("#list"),li=mk("li");li.style.display="block";
+ const q=encodeURIComponent(PL[n]||"مقام ضريح "+n);
+ ["الإمام أحمد","الإمام الغزالي","أحمد بن محمد المحضار (مولى القويرة)"].forEach(x=>delete PL[x]);PL["عبد الرحمن الشاغوري"]="مقبرة الحرش دمشق";
+ if(PL[n])li.append(a_("📍 المقام: "+PL[n],"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(PL[n])));
+ li.append(a_("🖼 صور","https://www.google.com/search?tbm=isch&q="+encodeURIComponent(n)),mk("button","⬇ حمّل لوحة السند",()=>document.fonts.ready.then(()=>poster(n))));
+ ul.children[1]?ul.children[1].before(li):ul.append(li)};
+// تبويبات
+const right=$("#right"),bx=$("#chips").previousElementSibling;
+const sg=mk("div"),nm=mk("input"),inf=mk("textarea");nm.placeholder="اسم العالم";inf.placeholder="شيوخه، بلده، طريقته، تاريخ وفاته، المصدر";inf.rows=4;inf.style.cssText="width:100%;font:inherit;margin:6px 0";
+sg.append(nm,inf,mk("button","أرسل الاقتراح على واتساب",()=>open("https://wa.me/201092766787?text="+encodeURIComponent("اقتراح لأطلس العلماء\nالاسم: "+nm.value+"\n"+inf.value),"_blank")));
+const bgs=mk("div");[["","زمرد وذهب"],["andalus","أندلسي"],["makhtut","مخطوطة"],["layl","ليل الحضرة"]].forEach(([k,t])=>bgs.append(mk("button",t,()=>{document.documentElement.dataset.bg=k;try{localStorage.setItem("bg",k)}catch(e){}})));
+const tabs=mk("div"),panels=[["🔍 بحث",$("#q")],["⚙ تصفية",bx],["🌍 الدول",$("#chips")],["➕ اقترح",sg],["🎨 الخلفية",bgs]];
+tabs.className="tabs";const bar=$("#t");
+panels.forEach(([t,p],i)=>{const w=mk("div");w.append(p);w.hidden=i>0;bar.before(w);const b=mk("button",t,()=>{panels.forEach((x,j)=>{x[2].hidden=j!==i;x[3].setAttribute("aria-pressed",j===i)})});b.setAttribute("aria-pressed",i===0);panels[i].push(w,b);tabs.append(b)});
+right.prepend(tabs);
+const pat=(d,c)=>"url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23"+c+"' stroke-opacity='.18'%3E%3Cpath d='"+d+"'/%3E%3C/svg%3E\")";
+const th=(k,v,d,c,s)=>"html[data-bg="+k+"]:root:root{"+v+";color-scheme:"+s+"}html[data-bg="+k+"] body{background-image:"+pat(d,c)+"}";
+document.head.insertAdjacentHTML("beforeend","<style>.tabs{display:flex;overflow-x:auto;gap:6px;margin-bottom:8px}.tabs button{white-space:nowrap}"
++th("andalus","--bg:#10274a;--panel:#17345f;--sea:#14406b;--land:#3b6a8f;--pin:#f0c36a;--ink:#f4efe2;--line:#5f87b5","M40 0Q60 20 80 40Q60 60 40 80Q20 60 0 40Q20 20 40 0M40 20a20 20 0 1 0 .1 0","f0c36a","dark")
++th("makhtut","--bg:#f1e4c3;--panel:#fbf3dc;--sea:#d9cba3;--land:#f7edd0;--pin:#8a3b1e;--ink:#3b2712;--line:#a8864a","M0 0L80 80M80 0L0 80M40 10L70 40 40 70 10 40z","8a3b1e","light")
++th("layl","--bg:#2a0f1c;--panel:#3b1729;--sea:#2f1531;--land:#5d3350;--pin:#e8b77a;--ink:#f6e6de;--line:#8d5a6b","M40 8L48 32 72 40 48 48 40 72 32 48 8 40 32 32z","e8b77a","dark")+"</style>");
+try{document.documentElement.dataset.bg=localStorage.getItem("bg")||""}catch(e){}
+full.flat().forEach(n=>{const o=mk("option");o.value=n;const l=$("#nm");if(l)l.append(o)});
+century();showAll();
+const mq="أحمد بن محمد المحضار (مولى القويرة)";add(13,mq,1304);M[mq]="شافعي";S[mq]="العلوية (باعلوي)";PL[mq]="مقام مولى القويرة دوعن حضرموت";
+link(T,"صالح بن عبد الله العطاس،عبد الله بن حسين بن طاهر،عبد الله بن أحمد باسودان،حسن بن صالح البحر،أحمد بن عمر بن سميط،عمر بن عبد الكريم العطار،محمد صالح الريس،أحمد الصاوي،عبد الرحمن الكزبري،عبد الرحمن بن سليمان الأهدل".split("،").map(t=>t+">"+mq));
+H[mq]="عبد الله بن حسين بن طاهر";century();showAll();
+}
 </script>
 
 
