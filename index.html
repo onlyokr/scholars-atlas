@@ -380,7 +380,7 @@ const mk=(t,x,f)=>{const e=document.createElement(t);if(x)e.textContent=x;if(f)e
 const a_=(t,h)=>{const a=mk("a",t);a.href=h;a.target="_blank";a.rel="noopener";a.style.cssText="color:var(--pin);margin-inline-end:14px";return a};
 function poster(n){
  let chains=Object.values(Q).filter(a=>a.indexOf(n)>0).map(a=>a.slice(0,a.indexOf(n)+1).reverse());
- const c=chains[0]||sanad(n);if(!c)return alert("لا يوجد سند متصل مسجل");
+ const c=chains[0]||sanad(n);if(!c){$("#t").textContent="لا يوجد سند متصل مسجل لهذا العالم";return}
  const w=1080,h=360+c.length*66,cv=mk("canvas");cv.width=w;cv.height=h;const g=cv.getContext("2d");
  g.fillStyle="#0b2a24";g.fillRect(0,0,w,h);g.strokeStyle="#e3bd68";g.lineWidth=5;g.strokeRect(30,30,w-60,h-60);g.lineWidth=1;g.strokeRect(46,46,w-92,h-92);
  const star=(x,y,r)=>{for(const o of[0,Math.PI/4]){g.beginPath();for(let i=0;i<4;i++){const t=o+i*Math.PI/2;g.lineTo(x+r*Math.cos(t),y+r*Math.sin(t))}g.closePath();g.stroke()}};
@@ -388,7 +388,11 @@ function poster(n){
  g.textAlign="center";g.direction="rtl";g.fillStyle="#e3bd68";g.font="700 54px Amiri,serif";g.fillText("۞ سند ۞",w/2,130);g.fillText(n,w/2,205,w-160);
  c.forEach((x,i)=>{const y=290+i*66;g.fillStyle="#f3ead2";g.font="36px Amiri,serif";g.fillText((i+1)+". "+x,w/2,y,w-160);if(i<c.length-1){g.fillStyle="#e3bd68";g.font="22px serif";g.fillText("❖",w/2,y+32)}});
  g.font="24px Tajawal,sans-serif";g.fillStyle="#e3bd68";g.fillText("أطلس العلماء — يحتاج مراجعة أهل الاختصاص",w/2,h-62);
- const a=mk("a");a.download="sanad.png";a.href=cv.toDataURL("image/png");document.body.append(a);a.click();a.remove()}
+ const box=mk("div");box.style.cssText="position:fixed;inset:0;z-index:50;background:#000e;overflow:auto;padding:16px;text-align:center";
+ const img=mk("img");img.src=cv.toDataURL("image/png");img.alt="لوحة السند";img.style.cssText="max-width:100%;display:block;margin:10px auto";
+ const save=mk("button","⬇ حفظ / مشاركة",()=>cv.toBlob(async b=>{const f=new File([b],"sanad.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}}else{const a=mk("a");a.download="sanad.png";a.href=URL.createObjectURL(b);document.body.append(a);a.click();a.remove()}}));
+ const tip=mk("p","لو الزرار ما اشتغلش: اضغط مطوّلاً على الصورة واختار حفظ");tip.style.color="#fff";
+ box.append(save," ",mk("button","✕ إغلاق",()=>box.remove()),tip,img);document.body.append(box)}
 const d1=detail;
 detail=n=>{d1(n);const ul=$("#list"),li=mk("li");li.style.display="block";
  const q=encodeURIComponent(PL[n]||"مقام ضريح "+n);
@@ -417,6 +421,26 @@ century();showAll();
 const mq="أحمد بن محمد المحضار (مولى القويرة)";add(13,mq,1304);M[mq]="شافعي";S[mq]="العلوية (باعلوي)";PL[mq]="مقام مولى القويرة دوعن حضرموت";
 link(T,"صالح بن عبد الله العطاس،عبد الله بن حسين بن طاهر،عبد الله بن أحمد باسودان،حسن بن صالح البحر،أحمد بن عمر بن سميط،عمر بن عبد الكريم العطار،محمد صالح الريس،أحمد الصاوي،عبد الرحمن الكزبري،عبد الرحمن بن سليمان الأهدل".split("،").map(t=>t+">"+mq));
 H[mq]="عبد الله بن حسين بن طاهر";century();showAll();
+const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");
+const svg_=(b)=>"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 800' preserveAspectRatio='xMidYMid slice' style='width:100%;height:100%;filter:none'>"+b+"</svg>";
+const grad=(id,a,b)=>"<defs><linearGradient id='"+id+"' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='"+a+"'/><stop offset='1' stop-color='"+b+"'/></linearGradient></defs><rect width='400' height='800' fill='url(#"+id+")'/>";
+const SC={
+"":grad("g0","#06221d","#114438")+R(16,i=>"<ellipse cx='200' cy='260' rx='190' ry='46' fill='none' stroke='#e3bd68' stroke-opacity='.13' transform='rotate("+i*11.25+" 200 260)'/>")
+ +"<g fill='#021511'><rect y='720' width='400' height='80'/><path d='M120 720V660Q120 640 140 636Q140 570 200 545Q260 570 260 636Q280 640 280 660V720Z'/><path d='M40 720V560l12-30 12 30v160zM336 720V560l12-30 12 30v160z'/></g><path d='M200 545V515' stroke='#e3bd68' stroke-width='3'/><circle cx='200' cy='508' r='7' fill='#e3bd68'/>",
+andalus:grad("g1","#0d2547","#1a4a6e")+R(3,i=>"<g transform='translate("+i*134+" 0)' fill='none' stroke='#f0c36a' stroke-opacity='.6' stroke-width='3'><path d='M16 800V190C-8 150 8 60 67 45C126 60 142 150 118 190V800'/><path d='M28 800V190C10 150 22 78 67 62C112 78 124 150 106 190V800' stroke-width='1'/><path d='M6 190h32M96 190h32'/></g>")
+ +R(40,i=>{const x=(i%10)*40,y=680+Math.floor(i/10)*30;return"<path d='M"+(x+20)+" "+y+"l20 15-20 15-20-15z' fill='"+["#2a9d8f","#e9c46a","#e76f51","#264653"][(i+Math.floor(i/10))%4]+"' opacity='.85'/>"}),
+makhtut:grad("g2","#f6ead0","#e6d2a4")+R(9,i=>"<circle cx='"+(i*137%400)+"' cy='"+(i*263%800)+"' r='"+(30+i*7)+"' fill='#8a5a2b' opacity='.05'/>")
+ +"<g fill='none' stroke='#8a3b1e'><rect x='8' y='8' width='384' height='784' stroke-width='4'/><rect x='17' y='17' width='366' height='766' stroke='#b8892e' stroke-width='2'/></g>"
+ +[[30,30,1,1],[370,30,-1,1],[30,770,1,-1],[370,770,-1,-1]].map(([x,y,a,b])=>"<g transform='translate("+x+" "+y+") scale("+a+" "+b+")' fill='none' stroke='#2d5f73' stroke-width='2'><path d='M0 70Q0 0 70 0M8 50Q14 14 50 8M20 20q30 0 20 22q-22 8-20-22'/><circle cx='14' cy='14' r='6' fill='#b8892e'/></g>").join(""),
+layl:grad("g3","#0a0a2a","#4a1d3a")+R(80,i=>"<circle cx='"+(i*97%400)+"' cy='"+(i*61%520)+"' r='"+(i%3*.6+.6)+"' fill='#fff' opacity='"+(.3+i%5*.12)+"'/>")
+ +"<path d='M320 60a45 45 0 1 0 30 75a36 36 0 1 1-30-75z' fill='#f6d98a'/>"
+ +[[50,150],[120,90],[255,120]].map(([x,l])=>"<g stroke='#e8b77a' fill='none' stroke-width='2'><path d='M"+x+" 0V"+l+"'/><path d='M"+(x-12)+" "+(l+14)+"l12-14 12 14-4 30h-16z' fill='#f6a94a' fill-opacity='.55'/><path d='M"+(x-8)+" "+(l+44)+"l8 10 8-10'/></g>").join("")
+ +"<path d='M0 680Q100 610 220 690T400 660V800H0Z' fill='#2b1026'/><path d='M0 730Q140 690 260 750T400 730V800H0Z' fill='#170713'/>"};
+const sc=mk("div");sc.style.cssText="position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.9";document.body.prepend(sc);
+const paint=()=>{const k=document.documentElement.dataset.bg||"";sc.innerHTML=svg_(SC[k]||SC[""])};
+new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:["data-bg"]});paint();
+document.head.insertAdjacentHTML("beforeend","<style>html body{background-image:none!important}main{padding:30px 22px}#list li{backdrop-filter:blur(3px)}html[data-bg=andalus] #list li{border-radius:40px 40px 8px 8px;text-align:center;border-width:2px}html[data-bg=andalus] button{border-radius:999px}html[data-bg=makhtut] body{font-family:Amiri,serif;font-size:1.1rem}html[data-bg=makhtut] #list li{border-radius:0;border:3px double var(--line)}html[data-bg=makhtut] button{border-radius:0}html[data-bg=layl] #list li{border-radius:22px;border-color:transparent;box-shadow:0 0 14px #e8b77a66}html[data-bg=layl] h1{text-shadow:0 0 16px #f6a94a}</style>");
+
 }
 </script>
 
