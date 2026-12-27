@@ -75,10 +75,10 @@ const grid=svg.append("path").datum(d3.geoGraticule10()).style("fill","none").st
 let land=[];
 try{const w=Datamap.prototype.worldTopo;land=topojson.feature(w,w.objects.world).features}catch(e){}
 const L=svg.append("g").selectAll("path").data(land).join("path").style("fill","var(--land)").style("stroke","var(--line)").style("stroke-width",.5);
-const pins=svg.append("g").selectAll("g").data(D).join("g").style("cursor","pointer").on("click",(e,d)=>pick(d));
-const dot=pins.append("circle").style("fill","var(--pin)").style("stroke","var(--panel)");
+let pins=svg.append("g").selectAll("g").data(D).join("g").style("cursor","pointer").on("click",(e,d)=>pick(d));
+let dot=pins.append("circle").style("fill","var(--pin)").style("stroke","var(--panel)");
 pins.append("title").text(d=>d.n);
-const lab=pins.append("text").attr("text-anchor","middle").attr("dy",".35em").style("font","700 10px Tajawal").style("fill","var(--bg)").text(d=>d.a.length);
+let lab=pins.append("text").attr("text-anchor","middle").attr("dy",".35em").style("font","700 10px Tajawal").style("fill","var(--bg)").text(d=>d.a.length);
 function draw(){
  proj.scale(190*k);sea.attr("d",path);grid.attr("d",path);L.attr("d",path);
  const c=proj.invert([200,200]);
@@ -378,21 +378,22 @@ const PL=Object.fromEntries(`النبي محمد ﷺ|المسجد النبوي �
 ناظم الحقاني|زاوية الشيخ ناظم لفكة قبرص`.split("\n").map(l=>l.split("|")));
 const mk=(t,x,f)=>{const e=document.createElement(t);if(x)e.textContent=x;if(f)e.onclick=f;return e};
 const a_=(t,h)=>{const a=mk("a",t);a.href=h;a.target="_blank";a.rel="noopener";a.style.cssText="color:var(--pin);margin-inline-end:14px";return a};
+const PST=[["زمرد","#0b2a24","#e3bd68","#f3ead2"],["أندلسي","#10274a","#f0c36a","#f4efe2"],["مخطوطة","#f4e6c2","#8a3b1e","#2e1d0c"],["ليل","#2a0f1c","#e8b77a","#f6e6de"],["إزنيق","#eef7f5","#a82d24","#12324a"],["أبيض للطباعة","#ffffff","#7a5a12","#111111"]];let PS=PST[0];
 function poster(n){
  let chains=Object.values(Q).filter(a=>a.indexOf(n)>0).map(a=>a.slice(0,a.indexOf(n)+1).reverse());
  const c=chains[0]||sanad(n);if(!c){$("#t").textContent="لا يوجد سند متصل مسجل لهذا العالم";return}
  const w=1080,h=360+c.length*66,cv=mk("canvas");cv.width=w;cv.height=h;const g=cv.getContext("2d");
- g.fillStyle="#0b2a24";g.fillRect(0,0,w,h);g.strokeStyle="#e3bd68";g.lineWidth=5;g.strokeRect(30,30,w-60,h-60);g.lineWidth=1;g.strokeRect(46,46,w-92,h-92);
+ g.fillStyle=PS[1];g.fillRect(0,0,w,h);g.strokeStyle=PS[2];g.lineWidth=5;g.strokeRect(30,30,w-60,h-60);g.lineWidth=1;g.strokeRect(46,46,w-92,h-92);
  const star=(x,y,r)=>{for(const o of[0,Math.PI/4]){g.beginPath();for(let i=0;i<4;i++){const t=o+i*Math.PI/2;g.lineTo(x+r*Math.cos(t),y+r*Math.sin(t))}g.closePath();g.stroke()}};
  [[80,80],[w-80,80],[80,h-80],[w-80,h-80]].forEach(p=>star(...p,28));
- g.textAlign="center";g.direction="rtl";g.fillStyle="#e3bd68";g.font="700 54px Amiri,serif";g.fillText("۞ سند ۞",w/2,130);g.fillText(n,w/2,205,w-160);
- c.forEach((x,i)=>{const y=290+i*66;g.fillStyle="#f3ead2";g.font="36px Amiri,serif";g.fillText((i+1)+". "+x,w/2,y,w-160);if(i<c.length-1){g.fillStyle="#e3bd68";g.font="22px serif";g.fillText("❖",w/2,y+32)}});
- g.font="24px Tajawal,sans-serif";g.fillStyle="#e3bd68";g.fillText("أطلس العلماء — يحتاج مراجعة أهل الاختصاص",w/2,h-62);
- const box=mk("div");box.style.cssText="position:fixed;inset:0;z-index:50;background:#000e;overflow:auto;padding:16px;text-align:center";
+ g.textAlign="center";g.direction="rtl";g.fillStyle=PS[2];g.font="700 54px Amiri,serif";g.fillText("۞ سند ۞",w/2,130);g.fillText(n,w/2,205,w-160);
+ c.forEach((x,i)=>{const y=290+i*66;g.fillStyle=PS[3];g.font="36px Amiri,serif";g.fillText((i+1)+". "+x,w/2,y,w-160);if(i<c.length-1){g.fillStyle=PS[2];g.font="22px serif";g.fillText("❖",w/2,y+32)}});
+ g.font="24px Tajawal,sans-serif";g.fillStyle=PS[2];g.fillText("أطلس العلماء — يحتاج مراجعة أهل الاختصاص",w/2,h-62);
+ document.querySelector("#pbox")?.remove();const box=mk("div");box.id="pbox";box.style.cssText="position:fixed;inset:0;z-index:50;background:#000e;overflow:auto;padding:16px;text-align:center";
  const img=mk("img");img.src=cv.toDataURL("image/png");img.alt="لوحة السند";img.style.cssText="max-width:100%;display:block;margin:10px auto";
  const save=mk("button","⬇ حفظ / مشاركة",()=>cv.toBlob(async b=>{const f=new File([b],"sanad.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}}else{const a=mk("a");a.download="sanad.png";a.href=URL.createObjectURL(b);document.body.append(a);a.click();a.remove()}}));
  const tip=mk("p","لو الزرار ما اشتغلش: اضغط مطوّلاً على الصورة واختار حفظ");tip.style.color="#fff";
- box.append(save," ",mk("button","✕ إغلاق",()=>box.remove()),tip,img);document.body.append(box)}
+ const pick_=mk("div");PST.forEach(x=>{const b=mk("button",x[0],()=>{PS=x;poster(n)});b.style.cssText="background:"+x[1]+";color:"+x[2]+";margin:3px";pick_.append(b)});box.append(pick_,save," ",mk("button","✕ إغلاق",()=>box.remove()),tip,img);document.body.append(box)}
 const d1=detail;
 detail=n=>{d1(n);const ul=$("#list"),li=mk("li");li.style.display="block";
  const q=encodeURIComponent(PL[n]||"مقام ضريح "+n);
@@ -439,6 +440,83 @@ layl:grad("g3","#0a0a2a","#4a1d3a")+R(80,i=>"<circle cx='"+(i*97%400)+"' cy='"+(
 const sc=mk("div");sc.style.cssText="position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.9";document.body.prepend(sc);
 const paint=()=>{const k=document.documentElement.dataset.bg||"";sc.innerHTML=svg_(SC[k]||SC[""])};
 new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:["data-bg"]});paint();
+// المدن بأسمائها
+const CT=`مكة المكرمة|39.8|21.4|عبد الله بن عباس،عطاء بن أبي رباح،ابن جريج،مسلم بن خالد،الفضيل بن عياض،ابن حجر الهيتمي،إمداد الله المهاجر المكي،محمد علوي المالكي،كريمة المروزية،علوي بن أحمد السقاف
+المدينة المنورة|39.6|24.5|النبي محمد ﷺ،أبو بكر الصديق،أم المؤمنين أم سلمة،السيدة عائشة،عبد الله بن عمر،عروة بن الزبير،أبو سلمة بن عبد الرحمن بن عوف،سعيد بن المسيب،سليمان بن يسار،نافع المدني،ابن شهاب الزهري،القاسم بن محمد،علي زين العابدين،محمد الباقر،جعفر الصادق،علي العريضي،الإمام مالك،أحمد القشاشي،إبراهيم الكوراني،أبو طاهر الكوراني
+الكوفة|44.4|32|علي بن أبي طالب،عبد الله بن مسعود،علقمة النخعي،إبراهيم النخعي،حماد بن أبي سليمان،الإمام أبو حنيفة،داود الطائي
+البصرة|47.8|30.5|أنس بن مالك،الحسن البصري،حبيب العجمي،عبد الواحد بن زيد،رابعة العدوية،زكريا الساجي
+بغداد|44.4|33.3|موسى الكاظم،الإمام أحمد،معروف الكرخي،سري السقطي،الحارث المحاسبي،الإمام الجنيد،أبو بكر الشبلي،أبو ثور البغدادي،ابن سريج،أبو الحسن الأشعري،الدارقطني،أبو بكر الباقلاني،الخطيب البغدادي،عبد القادر الجيلاني،القاضي أبو سعد المخرمي،ابن الجوزي
+دمشق|36.3|33.5|ابن عساكر،ابن الصلاح،محيي الدين بن عربي،النووي،ابن تيمية،ابن القيم،شمس الدين الذهبي،تقي الدين السبكي،تاج الدين السبكي،ابن كثير،ابن رجب،ست الوزراء التنوخية،محمد سعيد رمضان البوطي،ملا رمضان البوطي،عبد الرحمن الشاغوري
+القاهرة|31.2|30|الإمام الشافعي،السيدة نفيسة،الربيع بن سليمان المرادي،أبو جعفر الطحاوي،العز بن عبد السلام،ابن عطاء الله،ابن حجر العسقلاني،الحافظ العراقي،شمس الدين السخاوي،جلال الدين السيوطي،زكريا الأنصاري،شهاب الدين الرملي،شمس الدين الرملي،عبد الوهاب الشعراني،صالح الجعفري،علي جمعة،أحمد الطيب،أسامة الأزهري،يسري جبر
+الإسكندرية|29.9|31.2|أبو العباس المرسي،ياقوت العرش،داود الباخلي
+طنطا|31|30.8|أحمد البدوي
+تريم|49|16|الفقيه المقدم،علوي الغيور،علي بن علوي،محمد مولى الدويلة،عبد الرحمن السقاف،عمر المحضار،علي السكران،الإمام الحداد،عبد الرحمن بلفقيه،عبد الله بن عمر الشاطري،علوي بن عبد الله بن شهاب الدين،سالم بن حفيظ،محمد بن سالم بن حفيظ،علي المشهور بن حفيظ،عمر بن حفيظ
+سيئون|48.8|15.9|علي بن محمد الحبشي
+نيسابور|58.8|36.2|الإمام مسلم،الحاكم النيسابوري،أبو بكر البيهقي،الإمام الجويني،أبو عبد الرحمن السلمي،أبو القاسم القشيري
+بخارى|64.4|39.8|الإمام البخاري،بهاء الدين النقشبند،أمير كلال
+ترمذ|67.3|37.2|الترمذي
+قونية|32.5|37.9|جلال الدين الرومي
+فاس|-5|34|القاضي عياض،عبد الرحمن الفاسي،يوسف الفاسي
+تلمسان|-1.3|34.9|أبو مدين شعيب الغوث
+مستغانم|0.1|36|أحمد بن مصطفى العلاوي،محمد بن الحبيب البوزيدي
+قرطبة|-4.8|37.9|ابن حزم الأندلسي،ابن عبد البر
+دلهي|77.2|28.6|قطب الدين بختيار الكاكي،ولي الله الدهلوي،عبد الله الدهلوي،محمد باقي بالله،محمد إسحق الدهلوي
+أجمير|74.6|26.4|معين الدين الجشتي
+ديوبند|77.7|29.7|محمود حسن الديوبندي،محمد يعقوب النانوتي
+سهارنفور|77.5|30|خليل أحمد السهارنفوري،أحمد علي السهارنفوري،محمد زكريا الكاندهلوي`.split("\n").map(l=>l.split("|"));
+const hist={"السعودية":"الحجاز","إيران":"بلاد فارس","أوزبكستان":"ما وراء النهر","تركمانستان":"مرو","كازاخستان":"تركستان","أفغانستان":"خراسان","سوريا":"الشام","مصر":"ديار مصر","تركيا":"بلاد الروم","المغرب":"المغرب الأقصى","الجزائر":"المغرب الأوسط","إسبانيا (الأندلس)":"الأندلس","اليمن (حضرموت)":"حضرموت","الهند":"الهند","باكستان":"السند والبنجاب","داغستان (روسيا)":"داغستان"};
+yr["موسى الكاظم"]=183;full[1].push("موسى الكاظم");link(T,["جعفر الصادق>موسى الكاظم"]);H["موسى الكاظم"]="جعفر الصادق";PL["موسى الكاظم"]="العتبة الكاظمية المقدسة بغداد";
+const put=new Set(),cg=CT.map(([n,x,y,v])=>{const a=v.split("،").filter(m=>full.some(f=>f.includes(m)));a.forEach(m=>put.add(m));return{n,p:[+x,+y],a}}).filter(c=>c.a.length);
+const rest=D.map((d,i)=>({n:hist[d.n]||d.n,p:d.p,a:full[i].filter(m=>!put.has(m))})).filter(c=>c.a.length);
+D.length=0;full.length=0;[...cg,...rest].forEach(d=>{D.push(d);full.push(d.a)});
+pins.remove();pins=svg.append("g").selectAll("g").data(D).join("g").style("cursor","pointer").on("click",(e,d)=>pick(d));
+dot=pins.append("circle").style("fill","var(--pin)").style("stroke","var(--panel)");pins.append("title").text(d=>d.n);
+lab=pins.append("text").attr("text-anchor","middle").attr("dy",".35em").style("font","700 10px Tajawal").style("fill","var(--bg)").text(d=>d.a.length);
+pins.append("text").attr("y",21).attr("text-anchor","middle").text(d=>d.n).style("font","700 7px Tajawal").style("fill","var(--ink)").style("paint-order","stroke").style("stroke","var(--land)").style("stroke-width",2);
+[...$("#chips").children].forEach(b=>{if(b!==ab)b.remove()});D.forEach(d=>$("#chips").append(mk("button",d.n,()=>pick(d))));
+sel=D[0];
+// المدارس
+const more=(k,v)=>{SCH[k]=[...new Set([...(SCH[k]?SCH[k].split("،"):[]),...v.split("،")])].join("،")};
+more("الأزهر","أحمد الطيب،علي جمعة،أسامة الأزهري،يسري جبر،صالح الجعفري،زكريا الأنصاري،شهاب الدين الرملي،شمس الدين الرملي،محمد حجازي الواعظ");
+more("تريم",CT.find(c=>c[0]==="تريم")[3]);more("دار المصطفى بتريم","عمر بن حفيظ،علي زين العابدين الجفري");
+more("ديوبند وسهارنفور","محمد يعقوب النانوتي،رشيد أحمد الكنكوهي،أشرف علي التهانوي،محمد الياس");
+// خلفيتان جديدتان
+const tulip=(x,y,c)=>"<g transform='translate("+x+" "+y+")'><path d='M0 90V20' stroke='#1f7a5c' stroke-width='4' fill='none'/><path d='M0 70Q-30 50-24 20Q-8 40 0 70Q30 45 22 18Q6 38 0 70' fill='#2b9c74'/><path d='M-20-22Q-24 24 0 24Q24 24 20-22L8-4 0-30-8-4Z' fill='"+c+"'/></g>";
+SC.iznik="<rect width='400' height='800' fill='#eaf4f2'/><g fill='none' stroke='#1d5f8a' stroke-width='3'><rect x='10' y='10' width='380' height='780'/><rect x='40' y='40' width='320' height='720'/></g>"+R(7,i=>tulip(25,80+i*110,"#c5372c")+tulip(375,135+i*105,"#1d5f8a"))+R(4,i=>tulip(80+i*80,710,"#c5372c"));
+SC.sahra=grad("g5","#3a1d52","#e8863c")+"<circle cx='200' cy='600' r='70' fill='#ffd27a'/><path d='M0 640Q110 560 230 650T400 620V800H0Z' fill='#8a4a22'/><path d='M0 700Q130 640 260 720T400 690V800H0Z' fill='#4a2412'/>"+R(3,i=>"<g transform='translate("+(70+i*80)+" "+(668+i*9)+")' fill='#1c0d06'><path d='M0 0q6-18 18-14q8-16 18 0q8 4 10-4l6-16h9l-2 7-6 2-5 20-6 3-3 24h-3l-3-22H16L12 20H9L8-1Z'/></g>");
+[["iznik","إزنيق"],["sahra","قافلة الصحراء"]].forEach(([k,t])=>bgs.append(mk("button",t,()=>{document.documentElement.dataset.bg=k;try{localStorage.setItem("bg",k)}catch(e){}})));
+document.head.insertAdjacentHTML("beforeend","<style>html[data-bg=iznik]:root:root{color-scheme:light;--bg:#eaf4f2;--panel:#fffffff0;--sea:#bfe0e4;--land:#f5faf7;--pin:#a82d24;--ink:#12324a;--line:#1d5f8a}html[data-bg=sahra]:root:root{color-scheme:dark;--bg:#3a1d52;--panel:#4a2412dd;--sea:#5b3566;--land:#b06a35;--pin:#ffd27a;--ink:#fff1dc;--line:#c98a4a}</style>");
+paint();
+// اللغات
+const TR=`۞ أطلس العلماء ۞|۞ Atlas of Scholars ۞|۞ Atlas Ulama ۞|۞ اطلسِ علماء ۞
+🔍 بحث|🔍 Search|🔍 Cari|🔍 تلاش
+⚙ تصفية|⚙ Filter|⚙ Tapis|⚙ فلٹر
+🌍 الدول|🌍 Cities|🌍 Bandar|🌍 شہر
+➕ اقترح|➕ Suggest|➕ Cadangkan|➕ تجویز
+🎨 الخلفية|🎨 Theme|🎨 Tema|🎨 پس منظر
+🌍 كل الدول|🌍 All places|🌍 Semua tempat|🌍 تمام مقامات
+ابحث عن عالم|Search a scholar|Cari ulama|عالم تلاش کریں
+رجوع للقائمة|Back to list|Kembali|واپس
+البلد: |Place: |Tempat: |مقام: 
+الزمن: |Era: |Zaman: |زمانہ: 
+المذهب الفقهي: |Fiqh school: |Mazhab fiqah: |فقہی مسلک: 
+العقيدة: |Creed: |Akidah: |عقیدہ: 
+الطريقة: |Sufi order: |Tarekat: |طریقہ: 
+شيوخه: |Teachers: |Guru: |اساتذہ: 
+تلاميذه: |Students: |Murid: |شاگرد: 
+السند|Chain (sanad)|Sanad|سند
+⬇ حمّل لوحة السند|⬇ Sanad poster|⬇ Poster sanad|⬇ سند کا پوسٹر
+🖼 صور|🖼 Images|🖼 Gambar|🖼 تصاویر
+أرسل الاقتراح على واتساب|Send via WhatsApp|Hantar melalui WhatsApp|واٹس ایپ پر بھیجیں`.split("\n").map(l=>l.split("|"));
+const LG={ar:0,en:1,ms:2,ur:3};let lang=0;
+const orig=new WeakMap();
+const tr=()=>{const w=document.createTreeWalker(document.body,4);let t;while(t=w.nextNode()){if(!orig.has(t))orig.set(t,t.nodeValue);const o=orig.get(t),row=TR.find(r=>r[0].trim()===o.trim()),v=row&&lang?row[lang]:o;if(t.nodeValue!==v)t.nodeValue=v}
+ const q=$("#q");q.placeholder=TR[7][lang]};
+const ls=mk("select");[["ar","العربية"],["en","English"],["ms","Bahasa Melayu"],["ur","اردو"]].forEach(([v,t])=>{const o=mk("option",t);o.value=v;ls.append(o)});
+ls.onchange=()=>{lang=LG[ls.value];tr()};$("h1").after(ls);
+new MutationObserver(()=>{if(lang)tr()}).observe(document.body,{childList:true,subtree:true});
+century();showAll();
+
 document.head.insertAdjacentHTML("beforeend","<style>html body{background-image:none!important}main{padding:30px 22px}#list li{backdrop-filter:blur(3px)}html[data-bg=andalus] #list li{border-radius:40px 40px 8px 8px;text-align:center;border-width:2px}html[data-bg=andalus] button{border-radius:999px}html[data-bg=makhtut] body{font-family:Amiri,serif;font-size:1.1rem}html[data-bg=makhtut] #list li{border-radius:0;border:3px double var(--line)}html[data-bg=makhtut] button{border-radius:0}html[data-bg=layl] #list li{border-radius:22px;border-color:transparent;box-shadow:0 0 14px #e8b77a66}html[data-bg=layl] h1{text-shadow:0 0 16px #f6a94a}</style>");
 
 }
